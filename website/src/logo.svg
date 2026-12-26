@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Original Qilvano mark: a Q whose tail is the right arm of a V. -->
+  <defs>
+    <radialGradient id="n" cx=".35" cy=".25" r=".95"><stop offset="0" stop-color="#28408c"/><stop offset="1" stop-color="#0a1230"/></radialGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#aeb9d2"/></linearGradient>
+  </defs>
+  <circle cx="512" cy="512" r="496" fill="url(#n)"/>
+  <circle cx="512" cy="490" r="268" fill="none" stroke="url(#s)" stroke-width="72"/>
+  <path d="M392 392 L512 604 L632 392" fill="none" stroke="#ffffff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M640 640 L772 790" fill="none" stroke="#0e1a42" stroke-width="136" stroke-linecap="butt"/>
+  <path d="M628 626 L770 788" fill="none" stroke="url(#s)" stroke-width="72" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,16 @@
+UPDATE QILVANO ON THE MAC (the wallet is kept)
+
+1. Copy this folder, named "Qilvano-Update", to the Desktop of the Mac.
+2. Close Qilvano with the "Shut down" button at the bottom of its window.
+3. Open the Terminal application of the Mac, paste this line, then press Enter:
+
+bash ~/Desktop/Qilvano-Update/update-mac.sh
+
+4. Qilvano opens. Click "Terminal" at the bottom of ITS window, type this line,
+   then press Enter:
+
+sudo mount /dev/sr0 /mnt; sudo bash /mnt/update.sh
+
+5. Wait for "Update done". Qilvano restarts by itself.
+
+A copy of the wallet is made before anything is changed.

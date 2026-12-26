@@ -1,0 +1,58 @@
+# How to start
+
+Qilvano is a test version. **The coins have no value, the software has not had an independent audit, and there is no public network yet.** You start with your own computers or with people you know.
+
+There is no ready-made download yet. The Windows installer and the `Qilvano-Mac` folder named below are made with the scripts in `packaging/`, see [Build](BUILD.md).
+
+## 1. Open the wallet
+
+| Your computer | What to do |
+|---|---|
+| Windows 11 | Open `Qilvano-Wallet-Setup.exe`, then **Qilvano Wallet (test)** on the desktop. Tested under Wine only, not yet on real Windows. The program is not signed, so Windows may block it. If so, leave the protection on and [build it in Ubuntu](BUILD.md) instead |
+| Intel Mac, macOS 11 or later, 8 GB of memory, 20 GB free | Copy the `Qilvano-Mac` folder to the Desktop, open the Mac's Terminal and paste `bash ~/Desktop/Qilvano-Mac/installer.sh`. Qilvano runs in a VirtualBox window; macOS is not changed |
+| Ubuntu 24.04, or Windows with Ubuntu (WSL2) | [Build it](BUILD.md), then run `bash scripts/qilvano.sh wallet` |
+
+On Windows, click **Create a new wallet** the first time. The Mac machine makes its own wallet. With `scripts/qilvano.sh`, the commands `address`, `balance` and `mine` make one if needed.
+
+## 2. Protect the wallet
+
+1. **Settings > Encrypt Wallet** sets a password. Nobody can recover a lost password.
+2. **File > Backup Wallet** saves a copy. Keep it on a USB stick, not only on this computer. In the Mac machine the copy stays inside the machine, so it does not protect you if the Mac breaks.
+3. Never give your password, wallet file or private keys to anyone, including someone offering help.
+
+## 3. Link another computer
+
+A wallet alone shows no payments from others. Link it to at least one computer that already runs Qilvano.
+
+- **Ubuntu:** `bash scripts/qilvano.sh connect ADDRESS`, then `bash scripts/qilvano.sh peers` to check.
+- **Mac machine:** the installer shows the Mac's Wi-Fi address. Link to that address from the other computer.
+- **Windows program:** open **Window > Console** and type `addnode "ADDRESS:27333" "add"`. Type nothing there that a stranger sends you: the console can empty a wallet.
+
+An ordinary link shows your IP address to the other computer. [Tor mode](NODE_SETUP.md#hiding-the-internet-address-with-tor) hides it, on Ubuntu and in the Mac machine.
+
+## 4. Receive and send
+
+- **Receive:** open **Receive**, click **Create new receiving address** and give that address to the sender. Test addresses start with `tqlvn1`.
+- **Send:** open **Send**, paste the address, type the amount, check both, then confirm. A payment cannot be cancelled.
+- Wait for confirmations. A block takes about one minute on average.
+
+## 5. Mine
+
+Link another computer first: a computer that mines alone builds its own separate chain, which can disappear later.
+
+- **Mac machine:** click **Mine** at the bottom.
+- **Ubuntu:** `bash scripts/qilvano.sh mine`, with the wallet open.
+- **Windows program:** it has no mining button.
+
+Each block gives 5 test QLVN, which can be spent after 100 more blocks. Mining uses electricity and warms the computer. There is no promise of profit.
+
+## If something does not work
+
+| What you see | What to do |
+|---|---|
+| Linked computers: 0 | Check that both wallets are open. Through Tor, wait two or three minutes |
+| The balance looks too low | Wait until the wallet has received all blocks. Mining rewards stay "Immature" for 100 blocks |
+| "Stop the node window first" | Another Qilvano is running. Close it, then try again |
+| Mainnet refuses to start | This is intended: the real network does not exist |
+
+More: [using a node](NODE_SETUP.md), [status of the project](../PROJECT_STATUS.md), [what was tested](TEST_REPORT.md).

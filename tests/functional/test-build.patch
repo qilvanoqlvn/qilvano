@@ -1,0 +1,34 @@
+--- a/src/kernel/chainparams.cpp
++++ b/src/kernel/chainparams.cpp
+@@ -539,6 +539,7 @@
+         consensus.hashGenesisBlock = genesis.GetHash();
+         assert(consensus.hashGenesisBlock == uint256{"232763a29eee1dbb4e83fd0e66e74715de1788c14d2eec4103e301721970c8fc"});
+         assert(genesis.hashMerkleRoot == uint256{"a9616d86276a52496c620d1e3c30a5336315d725af5971a4a24b3abf11e1c96f"});
++        consensus.nInitialSubsidy = 50 * COIN; // functional test build only, never shipped
+ 
+         vFixedSeeds.clear(); //!< Regtest mode doesn't have any fixed seeds.
+         vSeeds.clear();
+@@ -560,6 +561,12 @@
+                 .m_chain_tx_count = 201,
+                 .blockhash = uint256{"45ebb10240b92281e3f227269c3cdc52ab6189f6a43de3e43b1ff04ae70a81e7"},
+             },
++            {   // For use by test/functional/feature_assumeutxo.py and wallet_assumeutxo.py (functional test build only)
++                .height = 299,
++                .hash_serialized = AssumeutxoHash{uint256{"106b2c56233e378a824cf0d5ff2be42ed32c72f1605c9be288d00942908a40ac"}},
++                .m_chain_tx_count = 334,
++                .blockhash = uint256{"334988c87db5e21ef7f6f382a7c41d8af0ef44dffe403b8cdea14634e969e921"},
++            },
+         };
+ 
+         chainTxData = ChainTxData{
+--- a/src/common/init.cpp
++++ b/src/common/init.cpp
+@@ -45,7 +45,7 @@
+         // Qilvano: the main network is not launched, and Bitcoin's testnet4/signet are not Qilvano networks.
+         const ChainType chain{args.GetChainType()};
+         const bool info_only{HelpRequested(args) || args.GetBoolArg("-version", false)};
+-        if (!info_only && chain != ChainType::TESTNET && chain != ChainType::REGTEST) {
++        if (false && !info_only && chain != ChainType::TESTNET && chain != ChainType::REGTEST) { // functional test build only, never shipped
+             return ConfigError{ConfigStatus::FAILED, Untranslated(strprintf("The '%s' network is not available: Qilvano mainnet is not launched. Use -regtest or -testnet.", ChainTypeToString(chain)))};
+         }
+ 

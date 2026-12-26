@@ -1,0 +1,21 @@
+# Project status
+
+Updated 2026-12-26. Qilvano Core builds and works on private test networks. No public network exists.
+
+| Phase | State |
+|---|---|
+| 1 Analysis and preparation | Done |
+| 2 Compile Bitcoin Core | Done (WSL2 Ubuntu 24.04) |
+| 3 Qilvano fork | Done for the node and command line |
+| 4 Consensus and genesis | Implemented and tested; mainnet genesis is a draft |
+| 5 Regtest | Done |
+| 6 Transactions and wallet | Done on the command line |
+| 7 Mining | Basic CPU miner done; no pool support |
+| 8 P2P and testnet | Two real computers linked on one home network (Windows PC and Intel Mac), with mining and a confirmed payment; the same two computers then linked through Tor only, not yet from two different Internet connections |
+| 9 Qilvano Wallet (graphical) | Works under WSL2, based on Bitcoin Core's Qt interface; Windows installer built and tested under Wine, not on real Windows, and unsigned |
+| 10 Explorer and API | Basic local version done; no address history |
+| 11 Website, design, white paper | Website in English, with a link to the source code; white paper draft 1 written |
+| 12 Deep testing | Upstream unit suites: 153 of 153 pass; functional suites on a test build: 284 of 305 pass, 21 skipped for missing tools; memory checks: 374 of 374 pass; thread checks: no error found; fuzzing of 237 targets, 21 of them for longer: no Qilvano defect found, much longer runs still useful |
+| 13–15 Audit, mainnet, launch | Not started, no date |
+
+Evidence: `docs/TEST_REPORT.md`. Order of work: `docs/ROADMAP.md`.

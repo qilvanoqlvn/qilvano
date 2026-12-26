@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qilvano</title>
+<meta name="description" content="Qilvano (QLVN) is an experimental, independent cryptocurrency derived from Bitcoin Core. Test network only: the coins have no value.">
+<meta name="theme-color" content="#0b1543">
+<link rel="icon" href="{{logo.svg}}" type="image/svg+xml">
+<style>
+@font-face{font-family:Outfit;src:url({{outfit.woff}}) format("woff");font-weight:300 700;font-display:block}
+:root{color-scheme:dark;--bg:#0b1543;--ink:#f4f6ff;--soft:#b9c4ea;--line:#2a3873;--panel:#121f5a;--link:#9db1ff;--cobalt:#2a49e6;
+--sans:Outfit,"Segoe UI",system-ui,sans-serif;--display:var(--sans);
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:3px}
+.in{width:min(1120px,100% - 48px);margin-inline:auto}
+section{padding-block:clamp(64px,9vw,120px)}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6.4vw,82px);line-height:1;letter-spacing:-.03em}
+h2{font-size:clamp(32px,4.4vw,54px);line-height:1.06;letter-spacing:-.022em}
+h3{font-size:21px;line-height:1.3;letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}
+.lead{color:var(--soft);font-size:19px;max-width:60ch}
+h2+.lead{margin-top:16px}
+.note{color:var(--soft);font-size:14px}
+
+.notice{background:var(--cobalt);color:#fff;font-size:14px;text-align:center;padding:9px 20px}
+header{position:sticky;top:0;z-index:5;background:#0b1543f7;border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:32px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 21px var(--display);letter-spacing:-.01em;margin-right:auto}
+.brand img{width:28px;height:28px}
+nav{display:flex;gap:28px}
+nav a{color:var(--soft);text-decoration:none;font-size:15px;padding:10px 0}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:26px;background:#fff;color:#0a1130;text-decoration:none;font-weight:600;font-size:17px;border:1px solid #fff}
+.btn:hover{background:#d5deff;border-color:#d5deff}
+.btn.line{background:none;color:var(--ink);border-color:#6476bd}
+.btn.line:hover{border-color:#fff;background:none}
+header .btn{min-height:40px;padding:0 18px;font-size:15px}
+
+.hero{padding-block:clamp(36px,5vw,72px);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);align-items:center;gap:24px}
+.hero .lead{margin:26px 0 36px;font-size:clamp(19px,1.7vw,22px);line-height:1.5;max-width:40ch}
+.hero img{display:block;width:114%;height:auto}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.win{border-radius:11px;overflow:hidden;background:#0a1128;border:1px solid #3f51a0;box-shadow:0 30px 70px -30px #000}
+.win figcaption{display:flex;align-items:center;height:34px;padding:0 14px;color:#c9cfe0;background:#161e38;font-size:13px}
+.win figcaption::after{content:"";margin-left:auto;width:62px;height:10px;background:linear-gradient(#c9cfe0,#c9cfe0) 0 5px/10px 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='10' fill='none' stroke='%23c9cfe0'%3E%3Cpath d='M.5.5h9v9h-9zM26.5.5l9 9m0-9l-9 9'/%3E%3C/svg%3E") 26px 0 no-repeat}
+.win img{display:block;width:100%;height:auto}
+figure{margin:0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin:0}
+.facts div{padding:32px 24px 34px;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts dd{margin:0;font:600 clamp(27px,3.2vw,40px)/1.1 var(--display);letter-spacing:-.022em}
+.facts dt{color:var(--soft);font-size:15px;margin-top:6px}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.rule{border-top:1px solid var(--line)}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:52px}
+.three>div{border-top:1px solid #6476bd;padding-top:18px}
+.three p{color:var(--soft);margin-top:8px}
+
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:15px 20px 15px 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}
+thead th{font-weight:600;border-bottom-color:#6476bd}
+tbody th{color:var(--soft);width:30%}
+td.q{font-weight:600;width:36%}
+.cmp{margin-top:72px}
+
+.split{display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,6vw,88px);align-items:start}
+#wallet>.in>.win{margin-top:52px}
+#wallet>.in>.win img{aspect-ratio:2200/930;object-fit:cover;object-position:top}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px;margin-top:48px}
+ul{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid #6476bd}
+li{padding:14px 0;border-bottom:1px solid var(--line)}
+li span{display:block;color:var(--soft);font-size:15px}
+
+details{border-bottom:1px solid var(--line)}
+.faq{border-top:1px solid #6476bd}
+summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;font-size:20px;font-weight:500;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 22px/1 var(--display);color:var(--soft)}
+details[open] summary::after{content:"\2013"}
+details p{color:var(--soft);padding:0 40px 20px 0;max-width:66ch}
+
+footer{border-top:1px solid var(--line);padding-block:40px 56px;color:var(--soft);font-size:14px}
+footer .in{display:grid;grid-template-columns:1fr auto;gap:16px 48px;align-items:start}
+footer p{max-width:72ch}
+footer p+p{margin-top:8px}
+
+@media(max-width:1200px){.hero img{width:104%}}
+@media(max-width:860px){
+ nav{display:none}
+ .facts{grid-template-columns:1fr 1fr}
+ .facts div{padding:22px 16px 22px 0;border-left:0}
+ .facts div:nth-child(n+3){border-top:1px solid var(--line)}
+ .three,.split,.lists{grid-template-columns:minmax(0,1fr)}
+ .three{gap:28px}.lists{gap:44px}
+ .hero .in{grid-template-columns:minmax(0,1fr)}.hero img{width:100%;max-width:520px;margin:8px auto 0}
+}
+@media(max-width:560px){
+ .in{width:calc(100% - 36px)}
+ table{font-size:14.5px}
+ th,td{padding:12px 12px 12px 0}
+ tbody th{width:31%}
+ .acts{gap:10px}.acts .btn{padding:0 17px;font-size:16px;min-height:50px}
+ footer .in{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="notice">Experimental software. Test network only: the coins have no value.</p>
+<header><div class="in">
+ <a class="brand" href="#top"><img src="{{logo.svg}}" alt="" width="28" height="28">Qilvano</a>
+ <nav aria-label="Main"><a href="#design">Design</a><a href="#wallet">Wallet</a><a href="#status">Status</a><a href="#questions">Questions</a></nav>
+ <a class="btn" href="Qilvano-whitepaper.pdf">White paper</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="in">
+ <div><h1>Peer-to-peer money, built on Bitcoin’s code</h1>
+ <p class="lead">Qilvano (QLVN) is an independent cryptocurrency with its own blockchain, a new block about every minute, and no company or administrator in control.</p>
+ <div class="acts"><a class="btn" href="Qilvano-whitepaper.pdf">Read the white paper</a><a class="btn line" href="https://github.com/qilvanoqlvn/qilvano">Source code</a></div>
+ </div>
+ <img src="{{coins.webp}}" width="1350" height="1188" alt="Three metal coins engraved with the Qilvano mark, drawn in 3D.">
+</div></section>
+
+<div class="in"><dl class="facts">
+ <div><dt>Average time between blocks</dt><dd>60 seconds</dd></div>
+ <div><dt>Maximum supply, in QLVN</dt><dd>21 million</dd></div>
+ <div><dt>Coins created in advance</dt><dd>None</dd></div>
+ <div><dt>Free software license</dt><dd>MIT</dd></div>
+</dl></div>
+
+<section id="design" class="rule"><div class="in">
+ <h2>What Qilvano changes, and what it keeps</h2>
+ <p class="lead">It starts from Bitcoin Core v32.1 and changes as little as possible. Transactions, scripts and signatures work as they do in Bitcoin.</p>
+ <div class="three">
+  <div><h3>A block every minute</h3><p>First confirmations arrive sooner. Each block protects a payment no more than a Bitcoin block does, so large payments still need to wait for several.</p></div>
+  <div><h3>Difficulty adjusted at every block</h3><p>A small network can lose most of its miners overnight. Adjusting at every block lets it recover faster than Bitcoin’s two-week schedule would.</p></div>
+  <div><h3>No privileged party</h3><p>There is no premine, no developer fee and no key that can create, freeze or seize coins. Every node checks the reward of every block itself.</p></div>
+ </div>
+ <table class="cmp">
+  <thead><tr><th scope="col"></th><th scope="col">Qilvano</th><th scope="col">Bitcoin</th></tr></thead>
+  <tbody>
+  <tr><th scope="row">Block interval</th><td class="q">1 minute</td><td>10 minutes</td></tr>
+  <tr><th scope="row">Difficulty</th><td class="q">Every block</td><td>Every 2,016 blocks</td></tr>
+  <tr><th scope="row">Initial reward</th><td class="q">5 QLVN</td><td>50 BTC</td></tr>
+  <tr><th scope="row">Halving</th><td class="q">Every 2,100,000 blocks, about 4 years</td><td>Every 210,000 blocks, about 4 years</td></tr>
+  <tr><th scope="row">Maximum supply</th><td class="q">21 million</td><td>21 million</td></tr>
+  <tr><th scope="row">Proof of work</th><td class="q">SHA-256d</td><td>SHA-256d</td></tr>
+  </tbody>
+ </table>
+</div></section>
+
+<section id="wallet"><div class="in">
+ <h2>A complete desktop wallet</h2>
+ <p class="lead">Your keys are created on your computer and stay there. There is no account to open and no company holding your coins.</p>
+ <figure class="win"><figcaption>Qilvano Wallet</figcaption><img src="{{overview.webp}}" width="2200" height="1280" alt="The Qilvano Wallet window: balances on the left, recent payments on the right, with sample data." loading="lazy"></figure>
+ <p class="note" style="margin-top:28px">Picture of the real program with sample data from a private test chain. It runs on Linux, and on older Intel Macs in a virtual machine. The Windows version has not yet been tried on a regular Windows computer. There is no ready-made download yet: the program has to be built from the source code.</p>
+</div></section>
+
+<section id="status"><div class="in">
+ <h2>Project status</h2>
+ <p class="lead">As of 26 December 2026. The software works on test networks. It has not had an independent audit, and the main network does not exist.</p>
+ <div class="lists">
+  <div><h3>Done and tested</h3><ul>
+   <li>Node, wallet, miner and local explorer</li>
+   <li>Payment between two computers<span>On one home network, later linked through Tor</span></li>
+   <li>153 of 153 unit test suites pass<span>Bitcoin Core’s own suites, adapted to Qilvano</span></li>
+   <li>284 of 305 functional tests pass<span>The other 21 were skipped because tools were not available</span></li>
+  </ul></div>
+  <div><h3>Still to do</h3><ul>
+   <li>Public test network over the Internet</li>
+   <li>Independent review of the code</li>
+   <li>Main network<span>No date is set</span></li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section id="questions" class="rule"><div class="in split">
+ <h2>Questions</h2>
+ <div class="faq">
+  <details open><summary>Can I buy QLVN?</summary><p>No. There is no sale, no price and no value. Anyone offering to sell you QLVN is running a scam.</p></details>
+  <details><summary>Is it an investment?</summary><p>No. This is an experimental project. The coins may never be worth anything, and nothing is promised.</p></details>
+  <details><summary>Is it secure?</summary><p>Not enough to hold value. The changes have not been audited, and a small proof-of-work network can be overpowered by anyone with more computing power than its miners.</p></details>
+  <details><summary>Does it resist quantum computers?</summary><p>No. Qilvano uses the same signatures as Bitcoin and has the same weakness.</p></details>
+  <details><summary>Who is behind it?</summary><p>The developers have chosen to stay anonymous. The project should be judged on its code, which is <a href="https://github.com/qilvanoqlvn/qilvano">open for anyone to check</a>.</p></details>
+  <details><summary>How can I take part?</summary><p>Read the <a href="https://github.com/qilvanoqlvn/qilvano">source code</a>, look for mistakes and report them there. The public test network is not open yet. It will be announced on this page.</p></details>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="in">
+ <div><p>Qilvano is free software under the MIT license, derived from Bitcoin Core. It is an independent project, not affiliated with the Bitcoin Core developers.</p><p>This page uses no cookies and no analytics, and loads nothing from other sites.</p></div>
+ <p><a href="https://github.com/qilvanoqlvn/qilvano">Source code</a> · <a href="Qilvano-whitepaper.pdf">White paper</a></p>
+</div></footer>
+
+</body>
+</html>

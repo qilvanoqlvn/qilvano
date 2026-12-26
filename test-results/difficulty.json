@@ -1,0 +1,158 @@
+{
+ "seeds": 5,
+ "blocks": 5000,
+ "results": {
+  "bitcoin2016": {
+   "steady": {
+    "mean_s": 59.4,
+    "worst_h": 0.14,
+    "blocks_to_recover": 0,
+    "blocks_in_day_after": 1474
+   },
+   "arrival_x20": {
+    "mean_s": 35.4,
+    "worst_h": 0.13,
+    "blocks_to_recover": "not within run",
+    "blocks_in_day_after": 2000
+   },
+   "departure_x20": {
+    "mean_s": 360.2,
+    "worst_h": 2.48,
+    "blocks_to_recover": "not within run",
+    "blocks_in_day_after": 74
+   },
+   "hopping_x10": {
+    "mean_s": 73.3,
+    "worst_h": 0.43,
+    "blocks_to_recover": 950,
+    "blocks_in_day_after": 1367
+   },
+   "outage_10_days": {
+    "mean_s": 241.7,
+    "worst_h": 240.01,
+    "blocks_to_recover": 0,
+    "blocks_in_day_after": 2000
+   },
+   "future_stamps_30pct": {
+    "mean_s": 58.7,
+    "worst_h": 0.13,
+    "blocks_to_recover": 0,
+    "blocks_in_day_after": 1500
+   }
+  },
+  "bitcoin144": {
+   "steady": {
+    "mean_s": 60.7,
+    "worst_h": 0.14,
+    "blocks_to_recover": 0,
+    "blocks_in_day_after": 1424
+   },
+   "arrival_x20": {
+    "mean_s": 56.9,
+    "worst_h": 0.14,
+    "blocks_to_recover": 280,
+    "blocks_in_day_after": 1702
+   },
+   "departure_x20": {
+    "mean_s": 75.5,
+    "worst_h": 0.94,
+    "blocks_to_recover": 170,
+    "blocks_in_day_after": 329
+   },
+   "hopping_x10": {
+    "mean_s": 93.5,
+    "worst_h": 0.51,
+    "blocks_to_recover": 10,
+    "blocks_in_day_after": 892
+   },
+   "outage_10_days": {
+    "mean_s": 251.1,
+    "worst_h": 240.01,
+    "blocks_to_recover": 130,
+    "blocks_in_day_after": 1550
+   },
+   "future_stamps_30pct": {
+    "mean_s": 74.7,
+    "worst_h": 0.38,
+    "blocks_to_recover": 110,
+    "blocks_in_day_after": 1088
+   }
+  },
+  "asert": {
+   "steady": {
+    "mean_s": 59.9,
+    "worst_h": 0.14,
+    "blocks_to_recover": 0,
+    "blocks_in_day_after": 1446
+   },
+   "arrival_x20": {
+    "mean_s": 56.5,
+    "worst_h": 0.14,
+    "blocks_to_recover": 260,
+    "blocks_in_day_after": 1700
+   },
+   "departure_x20": {
+    "mean_s": 63.4,
+    "worst_h": 0.54,
+    "blocks_to_recover": 50,
+    "blocks_in_day_after": 1171
+   },
+   "hopping_x10": {
+    "mean_s": 60.0,
+    "worst_h": 0.15,
+    "blocks_to_recover": 0,
+    "blocks_in_day_after": 1440
+   },
+   "outage_10_days": {
+    "mean_s": 225.3,
+    "worst_h": 240.01,
+    "blocks_to_recover": "not within run",
+    "blocks_in_day_after": 2000
+   },
+   "future_stamps_30pct": {
+    "mean_s": 59.9,
+    "worst_h": 0.23,
+    "blocks_to_recover": 0,
+    "blocks_in_day_after": 1476
+   }
+  },
+  "damped": {
+   "steady": {
+    "mean_s": 60.3,
+    "worst_h": 0.16,
+    "blocks_to_recover": 0,
+    "blocks_in_day_after": 1437
+   },
+   "arrival_x20": {
+    "mean_s": 58.6,
+    "worst_h": 0.16,
+    "blocks_to_recover": 110,
+    "blocks_in_day_after": 1558
+   },
+   "departure_x20": {
+    "mean_s": 67.3,
+    "worst_h": 0.65,
+    "blocks_to_recover": 60,
+    "blocks_in_day_after": 891
+   },
+   "hopping_x10": {
+    "mean_s": 60.2,
+    "worst_h": 0.17,
+    "blocks_to_recover": 0,
+    "blocks_in_day_after": 1432
+   },
+   "outage_10_days": {
+    "mean_s": 251.9,
+    "worst_h": 240.01,
+    "blocks_to_recover": 0,
+    "blocks_in_day_after": 1451
+   },
+   "future_stamps_30pct": {
+    "mean_s": 88.0,
+    "worst_h": 0.36,
+    "blocks_to_recover": 0,
+    "blocks_in_day_after": 968
+   }
+  }
+ }
+}

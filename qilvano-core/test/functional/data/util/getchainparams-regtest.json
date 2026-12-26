@@ -1,0 +1,19 @@
+{
+  "chain": "regtest",
+  "test_chain": true,
+  "genesis": "232763a29eee1dbb4e83fd0e66e74715de1788c14d2eec4103e301721970c8fc",
+  "subsidy_halving_interval": 150,
+  "pow": {
+    "limit": "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  },
+  "net": {
+    "default_port": 37333,
+    "magic": "cc9eebea",
+    "dns_seeds": [
+      "dummySeed.invalid."
+    ]
+  },
+  "addresses": {
+    "bech32_hrp": "rqlvn"
+  }
+}

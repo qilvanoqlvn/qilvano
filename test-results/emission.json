@@ -1,0 +1,36 @@
+[
+ {
+  "scenario": "A-prompt",
+  "initial_qilvano": 50.0,
+  "halving_blocks": 210000,
+  "halving_years": 0.399,
+  "total_units": 2099994997690000,
+  "total_qilvano": "20999949.97690000",
+  "last_reward_height": 6929999,
+  "end_years": 13.18,
+  "percent_issued_by_year": {
+   "1": 81.31,
+   "2": 96.89,
+   "4": 99.9,
+   "10": 100.0,
+   "20": 100.0
+  }
+ },
+ {
+  "scenario": "B-implemented",
+  "initial_qilvano": 5.0,
+  "halving_blocks": 2100000,
+  "halving_years": 3.993,
+  "total_units": 2099999472700000,
+  "total_qilvano": "20999994.72700000",
+  "last_reward_height": 60899999,
+  "end_years": 115.79,
+  "percent_issued_by_year": {
+   "1": 12.52,
+   "2": 25.05,
+   "4": 50.05,
+   "10": 81.31,
+   "20": 96.89
+  }
+ }
+]

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+/build*/
+*.exe
+*.dll
+wallet.dat
+wallets/
+.cookie
+*.key
+*.pem
+.env*
