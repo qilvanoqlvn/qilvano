@@ -12,6 +12,11 @@ onion() { "$@" tor | grep -oE '[a-z2-7]{56}\.onion'; }
 start() { HOME="$W/a" bash "$R/scripts/qilvano.sh" "$@" -printtoconsole=0 & PIDS+=($!); }
 local_only() { if ss -Htunap | grep "pid=$1," | awk '{print $5, $6}' | grep -vE '^127\.0\.0\.1:[0-9]+ (127\.0\.0\.1:[0-9]+|0\.0\.0\.0:\*)$|^\[::1\]:[0-9]+ (\[::1\]:[0-9]+|\[::\]:\*)$'; then echo "FAIL: socket outside this computer"; exit 1; fi; }
 
+# "join" saves the entry points and turns Tor mode on, and refuses a list without any address.
+printf '# note\n%056d.onion\n' 0 | tr 0 a > "$W/points"; for _ in 1 2; do HOME="$W/j" ENTRY_POINTS="$W/points" bash "$R/scripts/qilvano.sh" join >/dev/null; done
+[ "$(wc -l < "$W/j/.qilvano/tor/links")" = 1 ]; [ -e "$W/j/.qilvano/tor/on" ]; echo "# empty" > "$W/points"
+if HOME="$W/j" ENTRY_POINTS="$W/points" bash "$R/scripts/qilvano.sh" join >/dev/null; then echo "FAIL: join without an entry point"; exit 1; fi; echo "PASS: join"
+
 a tor on >/dev/null; start node; start entry node
 until_ok 60 a cli getblockcount; until_ok 60 a entry cli getblockcount; until_ok 60 onion a; until_ok 60 onion a entry
 # A new Tor can need a minute to start. A link asked for before that is only tried again once a minute.

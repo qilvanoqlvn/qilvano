@@ -6,6 +6,8 @@ ready() { "$Q" cli getblockcount >/dev/null 2>&1; }
 case "$1" in
   start)
     xrandr -s 1280x800 2>/dev/null || true
+    # A new machine joins the public test network, through Tor only. "tor off" in qilvano.sh goes back to direct links.
+    [ -e "$HOME/.qilvano" ] || "$Q" join || true
     hsetroot -solid '#0b1026'; tint2 &
     exec "$0" wallet ;;
   wallet)
@@ -21,7 +23,7 @@ case "$1" in
   mine) exec lxterminal --title="Qilvano miner" -e "$0" mine-here ;;
   mine-here)
     # Mining alone builds a separate chain that could later replace the other computer's chain.
-    if ready && [ "$("$Q" cli getconnectioncount)" = 0 ]; then echo "No linked computer. Link the PC first, then mine."
+    if ready && [ "$("$Q" cli getconnectioncount)" = 0 ]; then echo "No linked computer yet. Wait a few minutes, then try again."
     elif ready; then echo "Mining. Close this window to stop."; "$Q" mine; else echo "Open the wallet first."; fi
     read -r -p "Press Enter to close." ;;
   off)

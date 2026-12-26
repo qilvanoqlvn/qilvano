@@ -6,6 +6,7 @@
 #   mine      mine with real proof of work       explorer  open on http://127.0.0.1:8088
 #   connect IP[:PORT]   link to another computer until the next restart     peers   list linked nodes
 #   tor on    link through Tor only, which hides the Internet address (tor off, tor: show the state)
+#   join      enter the public test network through Tor
 #   cli ...   any qilvano-cli command
 #   entry node   run a public entry point beside the wallet: own folder, own Tor address, no coins in it.
 #                "entry" also works before tor, connect, peers and cli
@@ -71,6 +72,14 @@ case "$CMD" in
       grep -qxF "$1" "$T/links" 2>/dev/null || echo "$1" >> "$T/links"
     elif [ -e "$T/on" ]; then echo "Tor mode is on: give the .onion address of the other computer."; exit 1; fi
     cli addnode "$1" add; echo "Linking to $1. Through Tor this can take two minutes. Check with: peers" ;;
+  join)
+    [ "$N" = testnet ] || [ -n "${ENTRY_POINTS:-}" ] || { echo "Only the test network has entry points."; exit 1; }
+    F="${ENTRY_POINTS:-$(cd "$(dirname "$0")" && pwd)/entry-points.txt}"
+    grep -qE '^[a-z2-7]{56}\.onion$' "$F" 2>/dev/null || { echo "No entry point is known."; exit 1; }
+    command -v tor >/dev/null || { echo "Install Tor first. On Ubuntu: sudo apt install tor"; exit 1; }
+    mkdir -p "$T"; chmod 700 "$T"; touch "$T/on" "$T/links"
+    while read -r A; do grep -qxF "$A" "$T/links" || echo "$A" >> "$T/links"; done < <(grep -E '^[a-z2-7]{56}\.onion$' "$F")
+    echo "Ready to join through Tor. Open the wallet or node, or close it and open it again. The first link can take a few minutes." ;;
   tor)
     case "${1:-}" in
       on) command -v tor >/dev/null || { echo "Install Tor first. On Ubuntu: sudo apt install tor"; exit 1; }
@@ -82,5 +91,5 @@ case "$CMD" in
     esac ;;
   peers) cli getpeerinfo | grep -E '"(addr|subver|synced_blocks)"' || echo "No linked node yet." ;;
   cli) cli ${1+"$@"} ;;
-  *) sed -n '2,13p' "$0"; exit 2 ;;
+  *) sed -n '2,14p' "$0"; exit 2 ;;
 esac

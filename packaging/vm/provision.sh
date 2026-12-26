@@ -59,8 +59,9 @@ apt-get autoremove -y -q; apt-get clean
 rm -rf /etc/ssh/ssh_host_* /var/lib/apt/lists/* /var/lib/systemd/random-seed /root/.ssh /home/ubuntu/.ssh
 passwd -l ubuntu 2>/dev/null || true
 truncate -s 0 /etc/machine-id; rm -f /var/lib/dbus/machine-id
-test ! -e /home/qilvano/.qilvano
 ldd /opt/qilvano/bin/qilvano-qt | grep "not found" && exit 1
-sudo -u qilvano /opt/qilvano/bin/qilvanod -testnet -version | head -1
+# Even "-version" makes a data folder: use a temporary one. A machine without its own folder knows that it is new.
+D="$(sudo -u qilvano mktemp -d)"; sudo -u qilvano env HOME="$D" /opt/qilvano/bin/qilvanod -testnet -version | head -1; rm -rf "$D"
+test ! -e /home/qilvano/.qilvano
 sync; fstrim -av
 echo QILVANO_PROVISION_OK

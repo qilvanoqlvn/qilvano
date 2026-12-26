@@ -2,33 +2,28 @@
 
 Qilvano is a test version. **The coins have no value, and the software has not had an independent audit.** You can join the public test network, or link only your own computers.
 
-There is no ready-made download yet. The Windows installer and the `Qilvano-Mac` folder named below are made with the scripts in `packaging/`, see [Build](BUILD.md).
+The Mac version is on the [download page](https://github.com/qilvanoqlvn/qilvano/releases). There is no Windows download yet: the installer named below is made with the scripts in `packaging/`, see [Build](BUILD.md).
 
 ## 1. Open the wallet
 
 | Your computer | What to do |
 |---|---|
 | Windows 11 | Open `Qilvano-Wallet-Setup.exe`, then **Qilvano Wallet (test)** on the desktop. Tested under Wine only, not yet on real Windows. The program is not signed, so Windows may block it. If so, leave the protection on and [build it in Ubuntu](BUILD.md) instead |
-| Intel Mac, macOS 11 or later, 8 GB of memory, 20 GB free | Copy the `Qilvano-Mac` folder to the Desktop, open the Mac's Terminal and paste `bash ~/Desktop/Qilvano-Mac/installer.sh`. Qilvano runs in a VirtualBox window; macOS is not changed |
+| Intel Mac, macOS 11 or later, 8 GB of memory, 20 GB free | Download `Qilvano-Mac.zip` (560 MB) from the [download page](https://github.com/qilvanoqlvn/qilvano/releases), double-click it, move the `Qilvano-Mac` folder to the Desktop, open the Mac's Terminal and paste `bash ~/Desktop/Qilvano-Mac/installer.sh`. Qilvano runs in a VirtualBox window; macOS is not changed |
 | Ubuntu 24.04, or Windows with Ubuntu (WSL2) | [Build it](BUILD.md), then run `bash scripts/qilvano.sh wallet` |
 
 On Windows, click **Create a new wallet** the first time. The Mac machine makes its own wallet. With `scripts/qilvano.sh`, the commands `address`, `balance` and `mine` make one if needed.
 
 ## Join the public test network
 
-This way needs Ubuntu 24.04, or Windows with Ubuntu (WSL2). Links go through Tor, so other people do not see your Internet address.
+Links go through Tor, so other people do not see your Internet address. The Mac machine joins by itself the first time it opens. On Ubuntu 24.04, or Windows with Ubuntu (WSL2):
 
 1. Get the code with `git clone https://github.com/qilvanoqlvn/qilvano`, open the folder and [build it](BUILD.md).
 2. Install Tor: `sudo apt install tor`
-3. Turn on Tor mode: `bash scripts/qilvano.sh tor on`
-4. Open the wallet: `bash scripts/qilvano.sh wallet`
-5. In a second terminal, link to the entry point. This is kept for the next starts:
+3. Join: `bash scripts/qilvano.sh join`
+4. Open the wallet: `bash scripts/qilvano.sh wallet`. After a few minutes it has the blocks. `bash scripts/qilvano.sh peers`, in a second terminal, shows the link.
 
-```
-bash scripts/qilvano.sh connect pciryqt4mpuhzqpzbjahjv4yzahcpdzg4qmkedi6nxfoskek76k5exqd.onion
-```
-
-6. After a few minutes, `bash scripts/qilvano.sh peers` shows the link and the wallet has the blocks.
+The entry point is `pciryqt4mpuhzqpzbjahjv4yzahcpdzg4qmkedi6nxfoskek76k5exqd.onion`. `join` keeps it for the next starts.
 
 On Windows, put `wsl -d Ubuntu-24.04 -u qilvano --` in front of the `bash` commands, and install Tor with `wsl -d Ubuntu-24.04 -u root -- apt install tor`.
 
@@ -45,7 +40,7 @@ On Windows, put `wsl -d Ubuntu-24.04 -u qilvano --` in front of the `bash` comma
 A wallet alone shows no payments from others. Link it to at least one computer that already runs Qilvano.
 
 - **Ubuntu:** `bash scripts/qilvano.sh connect ADDRESS`, then `bash scripts/qilvano.sh peers` to check.
-- **Mac machine:** the installer shows the Mac's Wi-Fi address. Link to that address from the other computer.
+- **Mac machine:** it is in Tor mode. Click **Terminal** and type `/opt/qilvano/scripts/qilvano.sh tor` to see its `.onion` address, then link to it from another computer in Tor mode.
 - **Windows program:** open **Window > Console** and type `addnode "ADDRESS:27333" "add"`. Type nothing there that a stranger sends you: the console can empty a wallet.
 
 An ordinary link shows your IP address to the other computer. [Tor mode](NODE_SETUP.md#hiding-the-internet-address-with-tor) hides it, on Ubuntu and in the Mac machine.

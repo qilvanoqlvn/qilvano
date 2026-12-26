@@ -13,9 +13,9 @@ bash ~/Desktop/Qilvano-Mac/installer.sh
    and follow the steps. The Mac asks for your password: type it yourself and
    never send it to anyone. If it mentions a blocked extension, allow "Oracle"
    in System Preferences > Security, then restart the Mac.
-5. Paste the same line again. The Qilvano window opens by itself. The Terminal
-   shows the Wi-Fi address of the Mac, used to link another computer to it.
-   If the Mac asks to accept incoming connections, accept.
+5. Paste the same line again. The Qilvano window opens by itself. It joins
+   the public test network through Tor, so other people do not see your Internet
+   address. The first link can take a few minutes: "Linked computers" shows it.
 
 To open Qilvano later: the same line.
 To close it: the "Shut down" button at the bottom of the Qilvano window.

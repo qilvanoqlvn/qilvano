@@ -26,6 +26,8 @@
 - Windows and Mac packages are built with UTC file dates.
 - The About window no longer sends users to Bitcoin Core's website and source code for this program, and error messages no longer ask them to report problems on Bitcoin Core's page.
 - Website, `SECURITY.md` and `docs/START.md` prepared for the public source code.
+- First download: the ready-made machine for Intel Macs (`Qilvano-Mac.zip`).
+- `scripts/qilvano.sh join` enters the public test network. A new Mac machine does it by itself.
 - Public test network open, with one entry point (`docs/START.md`).
 - `scripts/qilvano.sh entry`: a public entry point beside the wallet, always through Tor and without coins. Test: `tests/entry_node.sh`.
 - `docs/START.md`: how to start. `scripts/security-tests.sh tsan`: thread checks.

@@ -48,5 +48,5 @@ else
 fi
 if [ "$(uname)" = Darwin ]; then
   echo; echo "Qilvano opens in a VirtualBox window."
-  echo "Address of this Mac on the Wi-Fi: $(ipconfig getifaddr en0 || ipconfig getifaddr en1 || echo unknown)"
+  echo "It joins the public test network by itself, through Tor. The first link can take a few minutes."
 fi

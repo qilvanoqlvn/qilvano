@@ -1,0 +1,2 @@
+# Computers that let newcomers into the public test network. "qilvano.sh join" links to them through Tor.
+pciryqt4mpuhzqpzbjahjv4yzahcpdzg4qmkedi6nxfoskek76k5exqd.onion
