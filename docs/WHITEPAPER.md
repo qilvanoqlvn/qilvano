@@ -118,11 +118,11 @@ The node, the graphical wallet, a simple miner and a local explorer exist and wo
 - The 14 network tests specific to Qilvano pass. They cover double spends, excess rewards, halving and the choice of the chain with the most work.
 - Two computers on one home network exchanged blocks and a confirmed payment.
 
-Not yet done: a public test network, a test between homes over the Internet, long runs, the Windows program on a real Windows computer, and an independent audit. The software refuses to start the main network. Failures are recorded with the successes in `TEST_REPORT.md`.
+Not yet done: use of the test network by other people, a test between homes over the Internet, long runs, the Windows program on a real Windows computer, and an independent audit. The software refuses to start the main network. Failures are recorded with the successes in `TEST_REPORT.md`.
 
 ## 9. Conclusion
 
-Qilvano keeps the parts of Bitcoin that have been tested longest and changes the pace of blocks, the adjustment of difficulty and the issue of coins. Each choice has a cost, given above. The next steps are public review of the code, a public test network and a decision on the mining algorithm. A main network should only follow an independent audit.
+Qilvano keeps the parts of Bitcoin that have been tested longest and changes the pace of blocks, the adjustment of difficulty and the issue of coins. Each choice has a cost, given above. The next steps are public review of the code, a larger public test network and a decision on the mining algorithm. A main network should only follow an independent audit.
 
 Test coins have no value. Nothing in this paper is an offer or a promise of value.
 

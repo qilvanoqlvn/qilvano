@@ -5,7 +5,7 @@
 <a href="docs/START.md">How to start</a> · <a href="docs/WHITEPAPER.md">White paper</a> · <a href="docs/BUILD.md">Build</a> · <a href="PROJECT_STATUS.md">Status</a> · <a href="docs/TEST_REPORT.md">Test results</a>
 </p>
 
-> **Test version.** The coins have no value, there is no public network yet and nobody independent has audited the code. Do not use it for anything of value.
+> **Test version.** The coins have no value and nobody independent has audited the code. A small [public test network](docs/START.md#join-the-public-test-network) is open. Do not use it for anything of value.
 
 ## What is Qilvano?
 

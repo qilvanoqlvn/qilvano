@@ -7,21 +7,34 @@
 #   connect IP[:PORT]   link to another computer until the next restart     peers   list linked nodes
 #   tor on    link through Tor only, which hides the Internet address (tor off, tor: show the state)
 #   cli ...   any qilvano-cli command
+#   entry node   run a public entry point beside the wallet: own folder, own Tor address, no coins in it.
+#                "entry" also works before tor, connect, peers and cli
 # NETWORK=regtest selects the private local network (default: testnet).
 set -euo pipefail
 B="${QILVANO_BIN:-$HOME/qilvano/build/bin}"; N="${NETWORK:-testnet}"
 APPS="$(cd "$(dirname "$0")/../apps" && pwd)"
 if [ "$(uname)" = Darwin ]; then D="$HOME/Library/Application Support/Qilvano"; else D="$HOME/.qilvano"; fi
+# An entry point only passes blocks and payments on. It is always in Tor mode and never holds a wallet.
+E=(); ENTRY=
+if [ "${1:-}" = entry ]; then
+  shift; ENTRY=1; D="$D-entry"
+  case "${1:-}" in node|connect|peers|cli) ;; tor) [ $# -eq 1 ] || { echo "An entry point is always in Tor mode."; exit 2; } ;; *) echo "Usage: entry node|tor|connect|peers|cli"; exit 2 ;; esac
+  mkdir -p "$D/tor"; chmod 700 "$D" "$D/tor"; touch "$D/tor/on"
+  if [ "$N" = regtest ]; then R=37336; else R=27336; fi
+  E=("-datadir=$D" "-rpcport=$R")
+fi
 # The wallet is "main", or "principal" where an earlier version already made that one.
 if [ -n "${WALLET:-}" ]; then W="$WALLET"; elif [ -d "$D/$N/wallets/principal" ] || [ -d "$D/$N/principal" ]; then W=principal; else W=main; fi
 # natpmp=0: never ask the home router to open a port.
 OPTS=(-txindex=1 -fallbackfee=0.0001 -dbcache=100 -natpmp=0)
-cli() { "$B/qilvano-cli" "-$N" "$@"; }
+if [ -n "$ENTRY" ]; then OPTS=(-disablewallet=1 -dbcache=50 -maxmempool=50 -maxconnections=60 -natpmp=0 -dnsseed=0); fi
+cli() { "$B/qilvano-cli" ${E[@]+"${E[@]}"} "-$N" "$@"; }
 wallet() {
   cli listwallets | grep -q "\"$W\"" || cli loadwallet "$W" >/dev/null 2>&1 || cli createwallet "$W" >/dev/null
 }
 # Tor mode: this folder holds "on", the saved links and a private Tor. Tor ends with the node or wallet that started it.
 T="$D/tor"; if [ "$N" = regtest ]; then P=3735 L=37334; else P=2735 L=27334; fi
+if [ -n "$ENTRY" ]; then P=$((P + 1)) L=$((L + 1)); fi
 use_tor() {
   [ -e "$T/on" ] || return 0
   # Never fall back to a direct connection.
@@ -39,7 +52,7 @@ use_tor() {
 }
 CMD="${1:-}"; [ $# -eq 0 ] || shift
 case "$CMD" in
-  node) use_tor; exec "$B/qilvanod" "-$N" "${OPTS[@]}" -printtoconsole=1 ${1+"$@"} ;;
+  node) use_tor; exec "$B/qilvanod" ${E[@]+"${E[@]}"} "-$N" "${OPTS[@]}" -printtoconsole=1 ${1+"$@"} ;;
   wallet)
     # A new data folder gets "wallets" inside. An existing folder without it keeps its wallets where they are.
     [ -d "$D/$N" ] || mkdir -p "$D/$N/wallets"
@@ -69,5 +82,5 @@ case "$CMD" in
     esac ;;
   peers) cli getpeerinfo | grep -E '"(addr|subver|synced_blocks)"' || echo "No linked node yet." ;;
   cli) cli ${1+"$@"} ;;
-  *) sed -n '2,11p' "$0"; exit 2 ;;
+  *) sed -n '2,13p' "$0"; exit 2 ;;
 esac

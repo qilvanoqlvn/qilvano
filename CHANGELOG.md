@@ -26,6 +26,8 @@
 - Windows and Mac packages are built with UTC file dates.
 - The About window no longer sends users to Bitcoin Core's website and source code for this program, and error messages no longer ask them to report problems on Bitcoin Core's page.
 - Website, `SECURITY.md` and `docs/START.md` prepared for the public source code.
+- Public test network open, with one entry point (`docs/START.md`).
+- `scripts/qilvano.sh entry`: a public entry point beside the wallet, always through Tor and without coins. Test: `tests/entry_node.sh`.
 - `docs/START.md`: how to start. `scripts/security-tests.sh tsan`: thread checks.
 - Tor mode in `scripts/qilvano.sh` (`tor on`, `tor off`): links through Tor only and hides the IP address. It refuses to start without Tor. Test: `tests/tor_link.sh`. The Mac virtual machine and its update disc include Tor.
 - First payment between two real computers on the test network.

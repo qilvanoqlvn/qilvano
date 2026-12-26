@@ -1,6 +1,6 @@
 # Project status
 
-Updated 2026-12-26. Qilvano Core builds and works on private test networks. No public network exists.
+Updated 2026-12-26. Qilvano Core builds and works on test networks. A public test network with a single entry point is open; the main network does not exist.
 
 | Phase | State |
 |---|---|
@@ -11,7 +11,7 @@ Updated 2026-12-26. Qilvano Core builds and works on private test networks. No p
 | 5 Regtest | Done |
 | 6 Transactions and wallet | Done on the command line |
 | 7 Mining | Basic CPU miner done; no pool support |
-| 8 P2P and testnet | Two real computers linked on one home network (Windows PC and Intel Mac), with mining and a confirmed payment; the same two computers then linked through Tor only, not yet from two different Internet connections |
+| 8 P2P and testnet | Two real computers linked on one home network (Windows PC and Intel Mac), with mining and a confirmed payment; the same two computers then linked through Tor only, not yet from two different Internet connections; an entry point for a public test network is open since 2026-12-26, nobody outside has joined yet |
 | 9 Qilvano Wallet (graphical) | Works under WSL2, based on Bitcoin Core's Qt interface; Windows installer built and tested under Wine, not on real Windows, and unsigned |
 | 10 Explorer and API | Basic local version done; no address history |
 | 11 Website, design, white paper | Website in English, with a link to the source code; white paper draft 1 written |

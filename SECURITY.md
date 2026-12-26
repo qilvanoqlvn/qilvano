@@ -5,7 +5,7 @@ Qilvano is experimental and **has not been audited**. Do not use it for anything
 | Risk | State |
 |---|---|
 | 51 % attack | Not solved: any small SHA-256d network can be overpowered with rented machines |
-| Eclipse / Sybil | Bitcoin Core protections kept, but few peers and no seed nodes make them much weaker |
+| Eclipse / Sybil | Bitcoin Core protections kept, but few peers and a single entry point make them much weaker |
 | Unauthorized minting | Subsidy enforced by consensus; no admin key |
 | Difficulty and timestamps | New code: simulated and tested, not independently reviewed |
 | Header spam during sync | Weaker than Bitcoin, see `docs/CONSENSUS.md` |

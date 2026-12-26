@@ -55,6 +55,22 @@ In Tor mode, Qilvano speaks only through the Tor network. The other computers se
 - If Tor is missing or does not start, Qilvano does not start. It never falls back to a direct link.
 - Limits: your Internet provider can see that you use Tor. Tor does not hide what you write or publish elsewhere, and all payments stay readable in the public chain. The mode belongs to `scripts/qilvano.sh`: the Windows installer does not have it.
 
+## Running an entry point for other people
+
+A new wallet needs the address of one computer that is already in the network. `scripts/qilvano.sh` can run such an entry point beside the wallet:
+
+| Action | Command |
+|---|---|
+| Run it (Ctrl + C stops it) | `entry node` |
+| Link it to your wallet, once | `entry connect ADDRESS.onion`, with the address that `tor` shows |
+| Show the address to give to others | `entry tor` |
+| Check it | `entry peers`, `entry cli getblockcount` |
+
+- It is always in Tor mode, has its own folder (`.qilvano-entry`) and its own `.onion` address, and cannot hold a wallet or coins.
+- **Wait until it has all the blocks before giving its address to anyone.** Otherwise it may ask a newcomer for the chain, get nothing and wait until the next block is mined.
+- It passes on the `.onion` addresses of the nodes it is linked to, your wallet's included, as every node does. It does not show IP addresses.
+- When it is stopped, newcomers cannot join unless they know another computer. The addresses are lost if the folder is deleted.
+
 ## Costs
 
 No subscription. What remains is electricity (a 30 W computer running all the time uses about 263 kWh a year), disk space, the Internet connection and hardware wear.

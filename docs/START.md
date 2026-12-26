@@ -1,6 +1,6 @@
 # How to start
 
-Qilvano is a test version. **The coins have no value, the software has not had an independent audit, and there is no public network yet.** You start with your own computers or with people you know.
+Qilvano is a test version. **The coins have no value, and the software has not had an independent audit.** You can join the public test network, or link only your own computers.
 
 There is no ready-made download yet. The Windows installer and the `Qilvano-Mac` folder named below are made with the scripts in `packaging/`, see [Build](BUILD.md).
 
@@ -13,6 +13,26 @@ There is no ready-made download yet. The Windows installer and the `Qilvano-Mac`
 | Ubuntu 24.04, or Windows with Ubuntu (WSL2) | [Build it](BUILD.md), then run `bash scripts/qilvano.sh wallet` |
 
 On Windows, click **Create a new wallet** the first time. The Mac machine makes its own wallet. With `scripts/qilvano.sh`, the commands `address`, `balance` and `mine` make one if needed.
+
+## Join the public test network
+
+This way needs Ubuntu 24.04, or Windows with Ubuntu (WSL2). Links go through Tor, so other people do not see your Internet address.
+
+1. Get the code with `git clone https://github.com/qilvanoqlvn/qilvano`, open the folder and [build it](BUILD.md).
+2. Install Tor: `sudo apt install tor`
+3. Turn on Tor mode: `bash scripts/qilvano.sh tor on`
+4. Open the wallet: `bash scripts/qilvano.sh wallet`
+5. In a second terminal, link to the entry point. This is kept for the next starts:
+
+```
+bash scripts/qilvano.sh connect pciryqt4mpuhzqpzbjahjv4yzahcpdzg4qmkedi6nxfoskek76k5exqd.onion
+```
+
+6. After a few minutes, `bash scripts/qilvano.sh peers` shows the link and the wallet has the blocks.
+
+On Windows, put `wsl -d Ubuntu-24.04 -u qilvano --` in front of the `bash` commands, and install Tor with `wsl -d Ubuntu-24.04 -u root -- apt install tor`.
+
+**The entry point is one ordinary computer, and it is not always on.** If nothing links, try again later. Once linked, your wallet also learns the addresses of the other nodes. The network is very small: anyone with a strong machine can disturb it, and it may start again from zero. To help, leave your node running or [run a second entry point](NODE_SETUP.md#running-an-entry-point-for-other-people).
 
 ## 2. Protect the wallet
 

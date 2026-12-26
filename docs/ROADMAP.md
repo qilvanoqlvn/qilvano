@@ -8,5 +8,5 @@ Current state: `../PROJECT_STATUS.md`.
 4. Decide the mining algorithm: SHA-256d or RandomX.
 5. Longer fuzzing (two rounds, memory checks and thread checks are done), reproducible builds, signed releases, CI.
 6. Visual identity, website and white paper.
-7. A public testnet and independent review by the community.
+7. More entry points for the public testnet, and independent review by the community.
 8. Final genesis and mainnet, only after an independent security audit. No date is set.
