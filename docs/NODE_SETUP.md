@@ -1,6 +1,6 @@
 # Using a Qilvano node
 
-Qilvano runs in Ubuntu, on Windows through WSL2 (see `BUILD.md`). Mainnet refuses to start. **Test coins have no value.**
+Qilvano runs in Ubuntu, on Windows through WSL2 (see `BUILD.md`). The scripts use the main network. `NETWORK=testnet` or `NETWORK=regtest` in front of a command selects a network for tests, with other coins and another folder.
 
 On Windows, open PowerShell in the project folder. Keep this window open, it runs the node (Ctrl + C stops it):
 
@@ -26,7 +26,7 @@ Double-click `Qilvano Wallet.cmd` in the project folder. It contains its own nod
 
 ## Good to know
 
-A mining reward can be spent after 100 blocks. The wallet `main` made by this script **is not encrypted**: use it for test coins only. `encryptwallet` encrypts it; a lost password cannot be recovered. `backupwallet` and `restorewallet` handle backups. The data is in `/home/qilvano/.qilvano`; deleting the Ubuntu distribution deletes it.
+A mining reward can be spent after 100 blocks. The wallet `main` made by this script **is not encrypted**: encrypt it before you receive coins, in the wallet window with **Settings > Encrypt Wallet**; a lost password cannot be recovered. `backupwallet` and `restorewallet` handle backups. The data is in `/home/qilvano/.qilvano`; deleting the Ubuntu distribution deletes it.
 
 ## Linking several computers
 
@@ -34,8 +34,8 @@ Tested between a Windows PC and an Intel Mac on one home network, directly and i
 
 - PC and Mac on one network: install Qilvano on the Mac (see `BUILD.md`) and open the wallet there. On the PC, with the wallet open, run `wsl -d Ubuntu-24.04 -u qilvano -- bash scripts/qilvano.sh connect MAC_IP`, then `peers` instead of `connect MAC_IP` to check. The PC calls the Mac, so the Windows firewall needs no change. If the Mac asks to accept incoming connections for `qilvano-qt`, accept. Link again after each restart of the wallet.
 - Older Intel Mac: see `packaging/vm/README.txt`. A new machine starts in Tor mode; for a direct link, first run `/opt/qilvano/scripts/qilvano.sh tor off` in its Terminal and open the wallet again.
-- The other way round, a PC under WSL2 that receives connections must forward TCP port **27333** from Windows to Ubuntu and allow it in the firewall.
-- Over the Internet: forward port 27333 of the router to this computer. **Never** forward the RPC port 27332.
+- The other way round, a PC under WSL2 that receives connections must forward TCP port **17333** from Windows to Ubuntu and allow it in the firewall.
+- Over the Internet: forward port 17333 of the router to this computer. **Never** forward the RPC port 17332.
 - Behind carrier-grade NAT (4G, some fibre lines) incoming connections are impossible, but the node can connect to a reachable one. Tor mode, below, works there too.
 - A node reachable over the Internet shows its IP address to the others, except in Tor mode.
 - The network goes on without your computer only if other nodes **and** other miners stay active.

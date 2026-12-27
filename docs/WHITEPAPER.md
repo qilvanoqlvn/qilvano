@@ -1,14 +1,14 @@
 # Qilvano: peer-to-peer electronic cash with one-minute blocks
 
-Qilvano developers. Draft 1, December 2026.
+Qilvano developers. Version 1, December 2026.
 
-**Abstract.** Qilvano (QLVN) is a separate electronic cash system built from Bitcoin Core. Payments go directly from one person to another, and a public chain of proof of work decides their order. It keeps Bitcoin's transactions, scripts, signatures and 21 million coin limit. It changes three things: a block is expected every minute instead of every ten, the difficulty is adjusted at every block, and each halving era has ten times more blocks with a reward ten times smaller. No coins are created in advance and no key can create or seize coins. This paper describes the rules, the reasons for them, what was tested and what is not solved. The software runs on test networks. The main network does not exist, and the code has not had an independent audit.
+**Abstract.** Qilvano (QLVN) is a separate electronic cash system built from Bitcoin Core. Payments go directly from one person to another, and a public chain of proof of work decides their order. It keeps Bitcoin's transactions, scripts, signatures and 21 million coin limit. It changes three things: a block is expected every minute instead of every ten, the difficulty is adjusted at every block, and each halving era has ten times more blocks with a reward ten times smaller. No coins are created in advance and no key can create or seize coins. This paper describes the rules, the reasons for them, what was tested and what is not solved. The main network started from zero in December 2026. The code has not had an independent audit.
 
 ## 1. Introduction
 
 Bitcoin showed that strangers can agree on a shared list of payments without a bank [1]. Its rules are deliberately hard to change. Trying different ones therefore calls for a separate chain, with its own coins and its own history.
 
-Qilvano is such a chain. It starts from Bitcoin Core v32.1 [2], whose code has been examined for years, and changes as little as possible. It does not claim new cryptography. Every change is listed here, with its cost.
+Qilvano is such a chain. It starts from Bitcoin Core v32.2 [2], whose code has been examined for years, and changes as little as possible. It does not claim new cryptography. Every change is listed here, with its cost.
 
 A new chain does not inherit Bitcoin's security. Bitcoin is protected by the work of its miners, and a young network has very few of them. Section 7 explains what that means.
 
@@ -18,7 +18,7 @@ A coin is an unspent output of an earlier transaction. To spend it, the owner si
 
 These rules are Bitcoin's, unchanged: ECDSA and Schnorr signatures on the secp256k1 curve, scripts, SegWit and Taproot [3][4]. SegWit, Taproot and the other upgrades are active from block 1. One QLVN divides into 100,000,000 units.
 
-Qilvano has its own network identifiers, ports, address prefixes and first block. A Qilvano node does not connect to Bitcoin nodes, and Bitcoin addresses are refused. A main network address starts with `qlvn1`, a test address with `tqlvn1`.
+Qilvano has its own network identifiers, ports, address prefixes and first block. A Qilvano node does not connect to Bitcoin nodes, and Bitcoin addresses are refused. An address starts with `qlvn1`. The first block holds the end of the hash of Bitcoin block 981864, found on 27 December 2026, so nobody could mine Qilvano before that day.
 
 ## 3. Proof of work
 
@@ -110,26 +110,26 @@ This schedule still favours early miners: half of all coins are issued in the fi
 
 ## 8. State of the work
 
-The node, the graphical wallet, a simple miner and a local explorer exist and work on test networks. Results as of 25 December 2026:
+The node, the graphical wallet, a simple miner and a local explorer exist and work. Results as of 27 December 2026:
 
-- Bitcoin Core's 153 unit test suites, adapted to Qilvano, all pass.
-- Of its 305 functional tests, 284 pass and 21 were skipped because they need tools or programs that were not available. They ran on a separate test build.
+- Bitcoin Core's 154 unit test suites, adapted to Qilvano, all pass.
+- Of its 305 functional tests, 283 pass and 22 were skipped because they need tools or programs that were not available. They ran on a separate test build.
 - Memory checks pass, and a first round of random-input testing found no fault in Qilvano's changes.
-- The 14 network tests specific to Qilvano pass. They cover double spends, excess rewards, halving and the choice of the chain with the most work.
+- The 16 network tests specific to Qilvano pass. They cover double spends, excess rewards, halving and the choice of the chain with the most work.
 - Two computers on one home network exchanged blocks and a confirmed payment.
 
-Not yet done: use of the test network by other people, a test between homes over the Internet, long runs, and an independent audit. The software refuses to start the main network. Failures are recorded with the successes in `TEST_REPORT.md`.
+Not yet done: use by many people, a test between homes over the Internet, long runs, and an independent audit. The main network was opened before that audit, by the choice of the developers, so its users should risk only what they can lose. Failures are recorded with the successes in `TEST_REPORT.md`.
 
 ## 9. Conclusion
 
-Qilvano keeps the parts of Bitcoin that have been tested longest and changes the pace of blocks, the adjustment of difficulty and the issue of coins. Each choice has a cost, given above. The next steps are public review of the code, a larger public test network and a decision on the mining algorithm. A main network should only follow an independent audit.
+Qilvano keeps the parts of Bitcoin that have been tested longest and changes the pace of blocks, the adjustment of difficulty and the issue of coins. Each choice has a cost, given above. The next steps are public review of the code and more computers in the network, with several entry points.
 
-Test coins have no value. Nothing in this paper is an offer or a promise of value.
+There is no sale and no price. Nothing in this paper is an offer or a promise of value.
 
 ## References
 
 1. S. Nakamoto, *Bitcoin: A Peer-to-Peer Electronic Cash System*, 2008.
-2. The Bitcoin Core developers, *Bitcoin Core*, version 32.1.
+2. The Bitcoin Core developers, *Bitcoin Core*, version 32.2.
 3. E. Lombrozo, J. Lau, P. Wuille, *BIP 141: Segregated Witness*, 2015.
 4. P. Wuille, J. Nick, T. Ruffing, A. Towns, *BIPs 340, 341 and 342: Schnorr signatures and Taproot*, 2020.
 5. D. Hopwood and others, *Zcash Protocol Specification*, section on difficulty adjustment.

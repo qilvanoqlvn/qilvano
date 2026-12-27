@@ -42,7 +42,7 @@ class Daemon:
 
     def start(self):
         self.proc = subprocess.Popen(
-            [BIN / f"qilvanod{EXE}", f"-{self.network}", f"-datadir={self.dir}", f"-bind=127.0.0.1:{self.p2p}",
+            [BIN / f"qilvanod{EXE}", f"-{self.network}" if self.network != "main" else "-chain=main", f"-datadir={self.dir}", f"-bind=127.0.0.1:{self.p2p}",
              f"-rpcport={self.rpcport}", "-listenonion=0", "-dnsseed=0", "-txindex=1", "-fallbackfee=0.0001",
              "-dbcache=8", "-par=1", *self.args], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         wait(lambda: self.rpc.getblockcount() >= 0)
@@ -240,30 +240,36 @@ class Regtest(unittest.TestCase):
 
 
 class Isolation(unittest.TestCase):
-    def test_mainnet_and_bitcoin_networks_refuse_to_start(self):
-        for flag in ("-chain=main", "-testnet4", "-signet"):
+    def test_bitcoin_networks_refuse_to_start(self):
+        for flag in ("-testnet4", "-signet"):
             with tempfile.TemporaryDirectory() as d:
                 r = subprocess.run([BIN / f"qilvanod{EXE}", flag, f"-datadir={d}"], capture_output=True, text=True, timeout=30)
                 self.assertNotEqual(r.returncode, 0)
-                self.assertIn("mainnet is not launched", r.stderr)
+                self.assertIn("is not a Qilvano network", r.stderr)
 
     def test_networks_do_not_connect_and_bitcoin_magic_is_dropped(self):
-        reg, test = Daemon(), Daemon("testnet")
-        self.addCleanup(reg.close); self.addCleanup(test.close)
+        reg, test, main = Daemon(), Daemon("testnet"), Daemon("main")
+        for n in (reg, test, main):
+            self.addCleanup(n.close)
         self.assertEqual(test.rpc.getblockhash(0), NETS["test"]["hash"])
-        reg.rpc.addnode(f"127.0.0.1:{test.p2p}", "onetry")
-        with socket.create_connection(("127.0.0.1", reg.p2p), 10) as s:
+        reg.rpc.addnode(f"127.0.0.1:{test.p2p}", "onetry"); main.rpc.addnode(f"127.0.0.1:{test.p2p}", "onetry")
+        for target, magic in ((reg, "fabfb5da"), (main, "f9beb4d9")):
+            self.send_foreign_version(target, magic)
+        time.sleep(2)
+        for n in (reg, test, main):
+            self.assertFalse([p for p in n.rpc.getpeerinfo() if p["version"]])
+
+    def send_foreign_version(self, target, magic):
+        with socket.create_connection(("127.0.0.1", target.p2p), 10) as s:
             s.settimeout(20)
             payload = struct.pack("<iQq", 70016, 0, int(time.time())) + bytes(26 * 2 + 8) + b"\0" + bytes(5)
-            s.sendall(bytes.fromhex("fabfb5da") + b"version".ljust(12, b"\0") + struct.pack("<I", len(payload))
+            s.sendall(bytes.fromhex(magic) + b"version".ljust(12, b"\0") + struct.pack("<I", len(payload))
                       + genesis.dsha(payload)[:4] + payload)
             try:
                 reply = s.recv(4096)
             except ConnectionResetError:
                 reply = b""
             self.assertNotIn(b"verack", reply)
-        time.sleep(2)
-        self.assertFalse([p for p in reg.rpc.getpeerinfo() if p["version"]])
 
 
 class CommandLine(unittest.TestCase):
@@ -276,12 +282,15 @@ class CommandLine(unittest.TestCase):
 
 
 class Testnet(unittest.TestCase):
+    network, key = "testnet", "test"
+
     def test_real_proof_of_work_and_difficulty(self):
-        node = Daemon("testnet")
+        node = Daemon(self.network)
         self.addCleanup(node.close)
         node.rpc.createwallet("t")
         address = node.wallet("t").getnewaddress()
-        self.assertTrue(address.startswith("tqlvn1"))
+        self.assertEqual(node.rpc.getblockhash(0), NETS[self.key]["hash"])
+        self.assertTrue(address.startswith(NETS[self.key]["hrp"] + "1"))
         deadline = time.time() + int(os.environ.get("MINING_SECONDS", 45))  # a build with thread checks mines slowly
         while node.rpc.getblockcount() < 34 and time.time() < deadline:
             node.rpc.generatetoaddress(1, address, 1_000_000)
@@ -295,12 +304,20 @@ class Testnet(unittest.TestCase):
             self.assertLessEqual(int(h["hash"], 16), genesis.target(bits))
             chain.t.append(h["time"]); chain.x.append(genesis.target(bits))
         self.assertLess(chain.x[-1], chain.x[0], "fast blocks must raise the difficulty")
+        # Nothing exists except what these blocks created: 5 QLVN each, and no reward for the first block.
+        self.assertEqual(D(node.rpc.gettxoutsetinfo("none")["total_amount"]), 5 * node.rpc.getblockcount())
+        self.assertEqual(node.rpc.getblock(node.rpc.getblockhash(0), 2)["tx"][0]["vout"][0]["scriptPubKey"]["type"], "nulldata")
 
     @staticmethod
     def compact(v):
         size = (v.bit_length() + 7) // 8
         word = v >> 8 * (size - 3)
         return ((size + 1) << 24 | word >> 8) if word & 0x800000 else (size << 24 | word)
+
+
+class Main(Testnet):
+    """The same on the rules of the real network, on one private node that is thrown away afterwards."""
+    network = key = "main"
 
 
 if __name__ == "__main__":

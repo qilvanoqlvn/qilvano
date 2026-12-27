@@ -42,6 +42,23 @@ Host: a 2-core x86-64 laptop with 8 GB RAM, Windows 11 and WSL2 Ubuntu 24.04. Da
 | Limit of 30 minutes on block times: unit suites and `tests/integration.py` on the normal build | PASS: 375 of 375, and 15 of 15 with a new test of the limit |
 | Same change: complete upstream functional series on the test build | First run: 280 passed, 3 failed, 22 skipped of 305. The 3 (`feature_taproot`, `feature_bip68_sequence`, `mempool_limit`) moved a clock further than the new limit; their clocks were adapted, no check was removed, and they pass. `wallet_anchor` had been adapted before that run. The complete series was not repeated afterwards |
 | `tests/wallet_open.sh` (new) | PASS: 8 of 8. A missing wallet is made; a damaged one shows its error and its file is untouched |
+
+## Main network, 2026-12-27
+
+Sources: Bitcoin Core v32.2 fixes merged (tag commit `361336e`; its downloads were not on bitcoincore.org yet), final first block, main network allowed to start.
+
+| Check | Result |
+|---|---|
+| First block computed again by `tools/genesis.py verify`; Bitcoin block 981864 read from two public explorers | PASS |
+| `tests/integration.py`, normal build | PASS: 16 of 16. New: a private chain on the rules of the main network with real proof of work, difficulty compared with the Python model, 5 QLVN per block and nothing else, first reward unspendable; the three networks and Bitcoin messages stay apart |
+| Unit suites, normal build | 374 of 375, then PASS. `miner_tests` held 110 blocks computed on the draft first block; they were computed again. One more test file had to follow a class changed by v32.2 |
+| Interface tests (`test_bitcoin-qt`) | PASS: 6 of 6 classes |
+| Upstream functional tests, test build | PASS: no failure. 283 of 305 passed, 22 skipped for missing tools |
+| `tests/wallet_open.sh`, `tests/tor_link.sh`, `tests/entry_node.sh` through the real Tor network | PASS |
+| Entry point of the main network | PASS: starts on the final first block with its own Tor address, beside the old one |
+| Windows version of the main network, on the real Windows 11 with Smart App Control on, file marked as downloaded | PASS: installs without being blocked, opened twice, new wallet with a `qlvn1` address, linked to the entry point through Tor, clean exit. The first build is not the published one: a command of `docs/START.md` did not find the programs, which was corrected and tried again. Not run: mining on the real chain before its publication, a computer without WSL |
+| Mac machine of the main network | PASS under QEMU: opens by itself, linked to the entry point through Tor within two minutes. This build was not run on a real Mac; an earlier one was |
+| Long runs, use by other people, independent audit | NOT DONE |
 | Public Mac package on a real Intel Mac (2016, macOS 12.7.6), VirtualBox (2026-12-27) | PASS: file checked, machine created and started by `installer.sh`, wallet `main` open in English about a minute later. Two changes for the test only: another machine name and port, because an earlier Qilvano machine was already there. Linking, mining and payments NOT RUN in this machine |
 | Mac machine that joins the public test network by itself (2026-12-27) | PASS under QEMU after two failures: about one minute after its first start, 598 blocks through Tor without typing anything. The failures: the build left a data folder in the machine, so it did not see that it was new. `tests/entry_node.sh` with the new `join` check: 7 of 7. This build has NOT RUN on a real Mac; the previous one did. SHA-256 of `Qilvano.vmdk`: `2477ac48670cc4d75d53226aaf1980c4be075df1e8b9b5bb130135fab6635464`, of `Qilvano-Mac.zip`: `7d79882d593e4ee87e75e3482d8e19b31e05ccc367dba0bded0eba44120d284f` |
 | `Qilvano-Mac.zip` downloaded from the public page without an account (2026-12-27) | PASS: same SHA-256. Not installed on a real Mac from this download |

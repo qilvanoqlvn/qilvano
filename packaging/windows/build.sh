@@ -3,7 +3,7 @@
 # Needs g++-mingw-w64-x86-64-posix, nsis, cmake, ninja-build, bison, python3, curl, xz-utils and patch.
 set -euo pipefail
 export TZ=UTC # file dates in the packages must not depend on the place of the build
-W="$1"; ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; J="${JOBS:-3}"; V=32.1.0; OUT="${2:-$W/Qilvano-Wallet-Setup.exe}"
+W="$1"; ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; J="${JOBS:-3}"; V=32.2.0; OUT="${2:-$W/Qilvano-Wallet-Setup.exe}"
 mkdir -p "$W/src" "$W/bin"
 tar -C "$ROOT/qilvano-core" --exclude=.git -cf - . | tar -C "$W/src" -xf -
 make -C "$W/src/depends" -j"$J" HOST=x86_64-w64-mingw32 NO_ZMQ=1 NO_USDT=1

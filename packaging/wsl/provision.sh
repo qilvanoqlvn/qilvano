@@ -36,7 +36,7 @@ truncate -s 0 /etc/machine-id; rm -f /var/lib/dbus/machine-id
 
 ldd /opt/qilvano/bin/qilvano-qt | grep "not found" && exit 1
 # Even "-version" makes a data folder: use a temporary one.
-D="$(mktemp -d)"; HOME="$D" /opt/qilvano/bin/qilvanod -testnet -version | head -1; rm -rf "$D"
+D="$(mktemp -d)"; HOME="$D" /opt/qilvano/bin/qilvanod -version | head -1; rm -rf "$D"
 test ! -e /home/qilvano/.qilvano; test ! -e /root/.qilvano
 O=/dev/disk/by-id/virtio-out
 tar -C / --one-file-system --numeric-owner --exclude='./boot/*' --exclude='./lib/modules/*' --exclude='./usr/lib/modules/*' --exclude='./tmp/*' \

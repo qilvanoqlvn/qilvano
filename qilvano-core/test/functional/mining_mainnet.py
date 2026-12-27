@@ -7,7 +7,7 @@
 Test mining related RPCs that involve difficulty adjustment, which
 regtest doesn't have.
 
-It uses a short chain on Qilvano's draft main parameters, built by
+It uses a short chain on the parameters of Qilvano's main network, built by
 tools/gen_mainnet_alt.py. Blocks are one second apart, so the difficulty, which is
 adjusted at every block, must rise. The expected targets come from an independent
 Python model of the rule. See data/README.md.
@@ -20,7 +20,6 @@ from test_framework.util import (
     assert_greater_than,
 )
 from test_framework.blocktools import (
-    TIME_GENESIS_BLOCK,
     create_coinbase,
     target_str,
 )
@@ -34,6 +33,7 @@ from test_framework.messages import (
 import json
 import os
 
+TIME_MAIN_GENESIS = 1798392495
 # See data/README.md
 COINBASE_SCRIPT_PUBKEY="76a914eadbac7f36c37e39361168b7aaee3cb24a25312d88ac"
 
@@ -55,7 +55,7 @@ class MiningMainnetTest(BitcoinTestFramework):
         block = CBlock()
         block.nVersion = 0x20000000
         block.hashPrevBlock = int(prev_hash, 16)
-        block.nTime = TIME_GENESIS_BLOCK + height
+        block.nTime = TIME_MAIN_GENESIS + height
         block.nBits = int(blocks['bits'][height - 1], 16)
         block.nNonce = blocks['nonces'][height - 1]
         block.vtx = [create_coinbase(height=height, script_pubkey=bytes.fromhex(COINBASE_SCRIPT_PUBKEY), nValue=5)]

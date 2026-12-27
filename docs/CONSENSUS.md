@@ -1,6 +1,6 @@
 # Consensus
 
-Base: Bitcoin Core v32.1, commit `f0de87f040621468b956f01f526a43a010310501`. Everything not listed here is unchanged: UTXO model, scripts, SegWit, Taproot, ECDSA/Schnorr on secp256k1, SHA-256d proof of work, 4M block weight, 100-block coinbase maturity.
+Base: Bitcoin Core v32.2, commit `361336edc54e2215eb48f2f0bbd8974327817145`. Everything not listed here is unchanged: UTXO model, scripts, SegWit, Taproot, ECDSA/Schnorr on secp256k1, SHA-256d proof of work, 4M block weight, 100-block coinbase maturity.
 
 ## Qilvano changes
 
@@ -13,6 +13,10 @@ Base: Bitcoin Core v32.1, commit `f0de87f040621468b956f01f526a43a010310501`. Eve
 | Block time ahead of the clock | 30 minutes at most (Bitcoin: 2 hours) | `MAX_FUTURE_BLOCK_TIME` |
 | Soft forks | active from block 1 | `chainparams.cpp` |
 | Genesis output | `OP_RETURN`, unspendable | `tools/genesis.py` |
+
+## First block
+
+The main network starts from block `000001b097dc5ca58406f43b192c92c0925dfdcdfa2dbbe62dd18c0eb347bd1a`, made on 27 December 2026. Its message is `Qilvano 27/Dec/2026 Bitcoin block 981864 465c84a88ce452664f46caabe004acce2f8454630ab2`: the end of the hash of Bitcoin block 981864, found the same day. Nobody could know that hash earlier, so nobody could mine Qilvano earlier. The reward of the first block goes to `OP_RETURN` and cannot be spent. `python tools/genesis.py verify` computes everything again.
 
 ## Difficulty rule
 
@@ -31,9 +35,9 @@ ASERT recovers faster after a departure, but it repays any delay with a burst of
 
 ## Known limits
 
-- Miners can lie about the time. With Bitcoin's two-hour limit and 30 % of blocks two hours ahead, the damped rule slowed to about 88 s per block in the simulation. Since 2026-12-27 the limit is 30 minutes: the same lie then gives about 58 s. A node whose own clock is more than 30 minutes late refuses good blocks until the clock is right. Programs built before this change still accept two hours.
-- `PermittedDifficultyTransition` cannot bound one step, so low-work header spam protection is weaker than Bitcoin's during initial sync. `nMinimumChainWork` must be set once a network has history.
+- Miners can lie about the time. With Bitcoin's two-hour limit and 30 % of blocks two hours ahead, the damped rule slowed to about 88 s per block in the simulation. Since 2026-12-27 the limit is 30 minutes: the same lie then gives about 58 s. A node whose own clock is more than 30 minutes late refuses good blocks until the clock is right.
+- `PermittedDifficultyTransition` cannot bound one step, so low-work header spam protection is weaker than Bitcoin's during initial sync. `nMinimumChainWork` is zero until the main network has history: until then, a new node that meets only attackers can be shown another chain.
 - 100 blocks of coinbase maturity is about 100 minutes here, versus about 16 hours on Bitcoin.
-- Block download timeouts scale with block time: the base is 60 s here, versus 10 minutes on Bitcoin. Slow connections may be dropped while fetching large blocks. Review before a public testnet.
+- Block download timeouts are the same as Bitcoin's in minutes: 10, plus 5 for each other computer sending blocks. They are written as multiples of the block time in the code.
 - Pruned nodes keep at least 288 blocks: about 5 hours here, versus 2 days on Bitcoin.
 - SHA-256d hashpower can be rented cheaply. A small network is exposed to 51 % attacks.

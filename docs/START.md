@@ -1,6 +1,6 @@
 # How to start
 
-Qilvano is a test version. **The coins have no value, and the software has not had an independent audit.** You can join the public test network, or link only your own computers.
+Qilvano is experimental. **Nobody independent has audited the code, and a small network can be attacked. Do not put in it what you cannot afford to lose.** There is no sale and no price, and nobody promises that the coins will ever be worth anything.
 
 The Windows and Mac versions are on the [download page](https://github.com/qilvanoqlvn/qilvano/releases).
 
@@ -14,7 +14,7 @@ The Windows and Mac versions are on the [download page](https://github.com/qilva
 
 The Windows and Mac versions make their own wallet the first time. With `scripts/qilvano.sh`, the commands `address`, `balance` and `mine` make one if needed.
 
-## Join the public test network
+## Join the network
 
 Links go through Tor, so other people do not see your Internet address. The Windows and Mac versions join by themselves the first time they open. On Ubuntu 24.04, or Windows with Ubuntu (WSL2):
 
@@ -23,11 +23,11 @@ Links go through Tor, so other people do not see your Internet address. The Wind
 3. Join: `bash scripts/qilvano.sh join`
 4. Open the wallet: `bash scripts/qilvano.sh wallet`. After a few minutes it has the blocks. `bash scripts/qilvano.sh peers`, in a second terminal, shows the link.
 
-The entry point is `pciryqt4mpuhzqpzbjahjv4yzahcpdzg4qmkedi6nxfoskek76k5exqd.onion`. `join` keeps it for the next starts.
+The entry point is `anyobpdvtjpmjh5r3n2pnajcfcvhkkdc33wuotqjvz3tboeahcfhhnad.onion`. `join` keeps it for the next starts.
 
 With Ubuntu in WSL2, put `wsl -d Ubuntu-24.04 -u qilvano --` in front of the `bash` commands, and install Tor with `wsl -d Ubuntu-24.04 -u root -- apt install tor`.
 
-**The entry point is one ordinary computer, and it is not always on.** If nothing links, try again later. Once linked, your wallet also learns the addresses of the other nodes. The network is very small: anyone with a strong machine can disturb it, and it may start again from zero. To help, leave your node running or [run a second entry point](NODE_SETUP.md#running-an-entry-point-for-other-people).
+**The entry point is one ordinary computer, and it is not always on.** If nothing links, try again later. Once linked, your wallet also learns the addresses of the other nodes. The network is very small: anyone with a strong machine can disturb it or reverse recent payments. To help, leave your node running or [run a second entry point](NODE_SETUP.md#running-an-entry-point-for-other-people).
 
 ## 2. Protect the wallet
 
@@ -48,7 +48,7 @@ An ordinary link shows your IP address to the other computer. [Tor mode](NODE_SE
 
 ## 4. Receive and send
 
-- **Receive:** open **Receive**, click **Create new receiving address** and give that address to the sender. Test addresses start with `tqlvn1`.
+- **Receive:** open **Receive**, click **Create new receiving address** and give that address to the sender. Addresses start with `qlvn1`.
 - **Send:** open **Send**, paste the address, type the amount, check both, then confirm. A payment cannot be cancelled.
 - Wait for confirmations. A block takes about one minute on average.
 
@@ -60,7 +60,7 @@ Link another computer first: a computer that mines alone builds its own separate
 - **Ubuntu:** `bash scripts/qilvano.sh mine`, with the wallet open.
 - **Windows version:** type `m` in the text window, then Enter.
 
-Each block gives 5 test QLVN, which can be spent after 100 more blocks. Mining uses electricity and warms the computer. There is no promise of profit.
+Each block gives 5 QLVN, which can be spent after 100 more blocks. Mining uses electricity and warms the computer. There is no promise of profit.
 
 ## If something does not work
 
@@ -70,6 +70,6 @@ Each block gives 5 test QLVN, which can be spent after 100 more blocks. Mining u
 | The balance looks too low | Wait until the wallet has received all blocks. Mining rewards stay "Immature" for 100 blocks |
 | "Stop the node window first" | Another Qilvano is running. Close it, then try again |
 | The Windows version does not open beside another Qilvano | Two Qilvano on one Windows computer share the same ports. Close the other one |
-| Mainnet refuses to start | This is intended: the real network does not exist |
+| It refuses to open after an older version | Versions before 32.2.0 were made for tests, on another chain. Remove them first: `wsl --unregister Qilvano` on Windows, or delete the machine in VirtualBox. Their coins do not exist on the main network |
 
 More: [using a node](NODE_SETUP.md), [status of the project](../PROJECT_STATUS.md), [what was tested](TEST_REPORT.md).

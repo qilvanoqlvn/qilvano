@@ -6,7 +6,7 @@ ready() { "$Q" cli getblockcount >/dev/null 2>&1; }
 case "$1" in
   start)
     xrandr -s 1280x800 2>/dev/null || true
-    # A new machine joins the public test network, through Tor only. "tor off" in qilvano.sh goes back to direct links.
+    # A new machine joins the network, through Tor only. "tor off" in qilvano.sh goes back to direct links.
     [ -e "$HOME/.qilvano" ] || "$Q" join || true
     hsetroot -solid '#0b1026'; tint2 &
     exec "$0" wallet ;;
@@ -15,7 +15,7 @@ case "$1" in
     "$Q" wallet &
     for _ in $(seq 120); do ready && break; sleep 1; done
     # The first start creates this computer's own wallet.
-    [ -d "$HOME/.qilvano/testnet/wallets/main" ] || [ -d "$HOME/.qilvano/testnet/wallets/principal" ] || "$Q" address >/dev/null
+    [ -d "$HOME/.qilvano/wallets/main" ] || "$Q" address >/dev/null
     # Save the chain to disk every minute: the window may be closed or the machine cut off at any time.
     while pgrep -x qilvano-qt >/dev/null; do "$Q" cli gettxoutsetinfo none >/dev/null 2>&1; sleep 60; done ;;
   status)

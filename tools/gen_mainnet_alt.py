@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build data for the functional test mining_mainnet.py: a short chain on the DRAFT main parameters.
+"""Build data for the functional test mining_mainnet.py: a short chain on the main network's parameters.
 
 Blocks are one second apart so the difficulty rises. The expected targets come from the Python model in
 difficulty_sim.py, not from the node, so the test compares two implementations. Nothing here is a real network.
@@ -13,7 +13,7 @@ from difficulty_sim import Chain, damped  # noqa: E402
 from test_framework.blocktools import create_coinbase  # noqa: E402
 from test_framework.messages import CBlock, CBlockHeader, SEQUENCE_FINAL, from_hex  # noqa: E402
 
-GENESIS, TIME, BLOCKS = "00000d52d5e39bd2cad960d0907e5f2ef5a936b5cc3e5b67562b4d92fa79e03a", 1798156800, 90
+GENESIS, TIME, BLOCKS = "000001b097dc5ca58406f43b192c92c0925dfdcdfa2dbbe62dd18c0eb347bd1a", 1798392495, 90
 SCRIPT = bytes.fromhex("76a914eadbac7f36c37e39361168b7aaee3cb24a25312d88ac")
 
 

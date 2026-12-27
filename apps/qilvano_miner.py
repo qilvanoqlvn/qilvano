@@ -15,6 +15,11 @@ def mine(node, address, blocks=0, tries=2_000_000, log=print):
     found, hashes, started = 0, 0, time.time()
     while not blocks or found < blocks:
         try:
+            chain = node.getblockchaininfo()
+            if chain["headers"] - chain["blocks"] > 10:  # blocks found on an old end of the chain would be lost
+                log(f"Receiving the chain first: block {chain['blocks']} of {chain['headers']}")
+                time.sleep(5)
+                continue
             result = node.generatetoaddress(1, address, tries)
         except (OSError, RPCError) as error:
             log(f"Node unavailable ({error}); retrying in 5 s")
@@ -33,7 +38,7 @@ def mine(node, address, blocks=0, tries=2_000_000, log=print):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("address"); p.add_argument("--network", choices=["testnet", "regtest"], default="testnet")
+    p.add_argument("address"); p.add_argument("--network", choices=["main", "testnet", "regtest"], default="main")
     p.add_argument("--datadir"); p.add_argument("--rpcport", type=int); p.add_argument("--blocks", type=int, default=0)
     a = p.parse_args()
     try:

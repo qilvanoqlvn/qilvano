@@ -13,15 +13,15 @@ open_wallet() {
   for i in $(seq 60); do ready && break; sleep 1; if [ "$i" -gt 10 ] && ! running; then break; fi; done
   if ! ready; then echo "The wallet did not open:"; tail -5 "$LOG"; return 1; fi
   # The first start creates this computer's own wallet.
-  [ -d "$HOME/.qilvano/testnet/wallets/main" ] || "$Q" address >/dev/null
+  [ -d "$HOME/.qilvano/wallets/main" ] || "$Q" address >/dev/null
 }
 status() { if ready; then echo "Block $("$Q" cli getblockcount), linked computers: $("$Q" cli getconnectioncount)"; else echo "The wallet is closed."; fi; }
 close_wallet() { "$Q" cli stop >/dev/null 2>&1; for _ in $(seq 60); do running || return 0; sleep 1; done; }
 
-echo; echo "Qilvano, test version. The coins have no value."
-# A new computer joins the public test network, through Tor only.
-[ -e "$HOME/.qilvano" ] || "$Q" join >/dev/null || echo "The test network could not be set up."
-open_wallet && printf '\nThe wallet is open. Keep this window open while you use it.\nThe first link can take a few minutes.\n'
+echo; echo "Qilvano. Experimental, without an independent audit: do not risk what you cannot lose."
+# A new computer joins the network, through Tor only.
+[ -e "$HOME/.qilvano" ] || "$Q" join >/dev/null || echo "The network could not be set up."
+open_wallet && printf '\nThe wallet is open. Keep this window open while you use it.\nThe first link can take a few minutes.\nProtect your coins: Settings > Encrypt Wallet, then File > Backup Wallet.\n'
 while true; do
   printf '\n  s  state     m  mine     o  open the wallet     q  close everything\n'
   read -r -p "Letter, then Enter: " C || { close_wallet; exit 0; }

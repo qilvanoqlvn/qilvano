@@ -1,9 +1,9 @@
-; Per-user installer for the test version of Qilvano Wallet. No administrator rights.
+; Per-user installer for Qilvano Wallet. No administrator rights.
 ; makensis -DBIN=<folder with stripped programs> -DROOT=<project folder> -DVERSION=x.y.z -DOUT=<file> qilvano.nsi
 Unicode true
 !include MUI2.nsh
 !define KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Qilvano Wallet"
-Name "Qilvano Wallet (test)"
+Name "Qilvano Wallet"
 OutFile "${OUT}"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
@@ -21,16 +21,16 @@ InstallDir "$LOCALAPPDATA\Programs\Qilvano Wallet"
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "English"
-LangString Intro ${LANG_ENGLISH} "Test version: the coins have no value and the software has not had a security audit.$\r$\n$\r$\nThe program is installed for your account only."
+LangString Intro ${LANG_ENGLISH} "Experimental: the software has not had an independent security audit. Do not risk what you cannot lose.$\r$\n$\r$\nThe program is installed for your account only."
 LangString Kept ${LANG_ENGLISH} "Your wallets were kept in $LOCALAPPDATA\Qilvano."
 VIProductVersion "${VERSION}.0"
-VIAddVersionKey /LANG=0 ProductName "Qilvano Wallet (test)"
+VIAddVersionKey /LANG=0 ProductName "Qilvano Wallet"
 VIAddVersionKey /LANG=0 FileDescription "Qilvano Wallet installer"
 VIAddVersionKey /LANG=0 FileVersion "${VERSION}"
 VIAddVersionKey /LANG=0 ProductVersion "${VERSION}"
 VIAddVersionKey /LANG=0 LegalCopyright "See COPYING"
 ; natpmp=0: never ask the home router to open a port. Mainnet does not start.
-!define ARGS "-testnet -server=1 -natpmp=0 -fallbackfee=0.0001"
+!define ARGS "-server=1 -natpmp=0 -fallbackfee=0.0001"
 
 Function Launch
   Exec '"$INSTDIR\qilvano-qt.exe" ${ARGS}'
@@ -42,10 +42,10 @@ Section
   File "${BIN}/qilvanod.exe"
   File "${BIN}/qilvano-cli.exe"
   File "${ROOT}/qilvano-core/COPYING"
-  CreateShortcut "$SMPROGRAMS\Qilvano Wallet (test).lnk" "$INSTDIR\qilvano-qt.exe" "${ARGS}" "$INSTDIR\qilvano-qt.exe" 1
-  CreateShortcut "$DESKTOP\Qilvano Wallet (test).lnk" "$INSTDIR\qilvano-qt.exe" "${ARGS}" "$INSTDIR\qilvano-qt.exe" 1
+  CreateShortcut "$SMPROGRAMS\Qilvano Wallet.lnk" "$INSTDIR\qilvano-qt.exe" "${ARGS}" "$INSTDIR\qilvano-qt.exe" 1
+  CreateShortcut "$DESKTOP\Qilvano Wallet.lnk" "$INSTDIR\qilvano-qt.exe" "${ARGS}" "$INSTDIR\qilvano-qt.exe" 1
   WriteUninstaller "$INSTDIR\uninstall.exe"
-  WriteRegStr HKCU "${KEY}" DisplayName "Qilvano Wallet (test)"
+  WriteRegStr HKCU "${KEY}" DisplayName "Qilvano Wallet"
   WriteRegStr HKCU "${KEY}" DisplayVersion "${VERSION}"
   WriteRegStr HKCU "${KEY}" DisplayIcon "$INSTDIR\qilvano-qt.exe"
   WriteRegStr HKCU "${KEY}" UninstallString '"$INSTDIR\uninstall.exe"'
@@ -61,8 +61,8 @@ Section Uninstall
   Delete "$INSTDIR\COPYING"
   Delete "$INSTDIR\uninstall.exe"
   RMDir "$INSTDIR"
-  Delete "$SMPROGRAMS\Qilvano Wallet (test).lnk"
-  Delete "$DESKTOP\Qilvano Wallet (test).lnk"
+  Delete "$SMPROGRAMS\Qilvano Wallet.lnk"
+  Delete "$DESKTOP\Qilvano Wallet.lnk"
   DeleteRegKey HKCU "${KEY}"
   DetailPrint "$(Kept)"
   IfSilent +2

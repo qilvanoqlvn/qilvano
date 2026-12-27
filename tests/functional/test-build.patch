@@ -24,11 +24,11 @@
 --- a/src/common/init.cpp
 +++ b/src/common/init.cpp
 @@ -45,7 +45,7 @@
-         // Qilvano: the main network is not launched, and Bitcoin's testnet4/signet are not Qilvano networks.
+         // Bitcoin's testnet4 and signet are not Qilvano networks.
          const ChainType chain{args.GetChainType()};
          const bool info_only{HelpRequested(args) || args.GetBoolArg("-version", false)};
--        if (!info_only && chain != ChainType::TESTNET && chain != ChainType::REGTEST) {
-+        if (false && !info_only && chain != ChainType::TESTNET && chain != ChainType::REGTEST) { // functional test build only, never shipped
-             return ConfigError{ConfigStatus::FAILED, Untranslated(strprintf("The '%s' network is not available: Qilvano mainnet is not launched. Use -regtest or -testnet.", ChainTypeToString(chain)))};
+-        if (!info_only && chain != ChainType::MAIN && chain != ChainType::TESTNET && chain != ChainType::REGTEST) {
++        if (false && !info_only && chain != ChainType::MAIN && chain != ChainType::TESTNET && chain != ChainType::REGTEST) { // functional test build only, never shipped
+             return ConfigError{ConfigStatus::FAILED, Untranslated(strprintf("The '%s' network is not a Qilvano network.", ChainTypeToString(chain)))};
          }
  

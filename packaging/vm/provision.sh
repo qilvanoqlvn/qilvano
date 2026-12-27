@@ -61,7 +61,7 @@ passwd -l ubuntu 2>/dev/null || true
 truncate -s 0 /etc/machine-id; rm -f /var/lib/dbus/machine-id
 ldd /opt/qilvano/bin/qilvano-qt | grep "not found" && exit 1
 # Even "-version" makes a data folder: use a temporary one. A machine without its own folder knows that it is new.
-D="$(sudo -u qilvano mktemp -d)"; sudo -u qilvano env HOME="$D" /opt/qilvano/bin/qilvanod -testnet -version | head -1; rm -rf "$D"
+D="$(sudo -u qilvano mktemp -d)"; sudo -u qilvano env HOME="$D" /opt/qilvano/bin/qilvanod -version | head -1; rm -rf "$D"
 test ! -e /home/qilvano/.qilvano
 sync; fstrim -av
 echo QILVANO_PROVISION_OK

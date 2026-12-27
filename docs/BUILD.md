@@ -44,4 +44,4 @@ The script uses Bitcoin Core's own `depends` system instead of Homebrew, which n
 
 The same script also makes `Qilvano-update.iso` (alone with `UPDATE_ONLY=1`). On a Mac that already has the machine, `packaging/vm/update-mac.sh` attaches it, then `sudo mount /dev/sr0 /mnt; sudo bash /mnt/update.sh` in the machine replaces the programs. The wallet is copied first and kept.
 
-The machine logs in automatically and its user has `sudo` without a password; no remote login is installed. Only port 27333 is forwarded. Its kernel is held at the built version, so it does not get kernel security updates. Use it for tests only.
+The machine logs in automatically and its user has `sudo` without a password; no remote login is installed. Only port 17333 is forwarded. Its kernel is held at the built version, so it does not get kernel security updates. Do not keep large amounts in it.

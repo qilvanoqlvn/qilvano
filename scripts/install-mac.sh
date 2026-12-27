@@ -47,7 +47,7 @@ TC="$(ls -t "$W"/src/depends/*-apple-darwin*/toolchain.cmake | head -1)"
 echo "3/4 Qilvano"
 cmake -S "$W/src" -B "$W/build" -G Ninja --toolchain "$TC" -DBUILD_GUI=ON -DBUILD_TESTS=OFF -DINSTALL_MAN=OFF
 cmake --build "$W/build" --target bitcoind bitcoin-cli bitcoin-qt
-for p in qilvanod qilvano-cli; do "$W/build/bin/$p" -testnet -version | head -1; done
+for p in qilvanod qilvano-cli; do "$W/build/bin/$p" -version | head -1; done
 [ -x "$W/build/bin/qilvano-qt" ] || stop "the wallet was not built."
 
 echo "4/4 Launcher"

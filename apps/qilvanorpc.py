@@ -1,7 +1,7 @@
 """Minimal authenticated JSON-RPC client for a local Qilvano node (cookie authentication)."""
 import base64, http.client, json, os, pathlib, sys
 
-RPC_PORTS = {"testnet": 27332, "regtest": 37332}
+RPC_PORTS = {"main": 17332, "testnet": 27332, "regtest": 37332}
 
 
 def default_datadir():
@@ -22,7 +22,7 @@ class RPCError(Exception):
 class Node:
     def __init__(self, network="regtest", datadir=None, port=None, wallet=None, timeout=120):
         base = pathlib.Path(datadir or default_datadir())
-        self.cookie = base / network / ".cookie"
+        self.cookie = (base if network == "main" else base / network) / ".cookie"  # as in Bitcoin Core
         self.port, self.timeout = port or RPC_PORTS[network], timeout
         self.path = f"/wallet/{wallet}" if wallet else "/"
 

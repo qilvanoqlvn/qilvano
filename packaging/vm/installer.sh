@@ -41,12 +41,12 @@ else
   "$VBM" createvm --name "$VM" --ostype Ubuntu_64 --basefolder "$BASE" --register
   "$VBM" modifyvm "$VM" --memory 2048 --cpus 2 --ioapic on --firmware bios --rtcuseutc on \
     --graphicscontroller vmsvga --vram 64 --mouse usbtablet --usbohci on --boot1 disk --boot2 none --boot3 none --boot4 none \
-    --nic1 nat --nictype1 82540EM --natpf1 "qilvano,tcp,,27333,,27333"
+    --nic1 nat --nictype1 82540EM --natpf1 "qilvano,tcp,,17333,,17333"
   "$VBM" storagectl "$VM" --name SATA --add sata --controller IntelAhci --portcount 1 --bootable on
   "$VBM" storageattach "$VM" --storagectl SATA --port 0 --device 0 --type hdd --medium "$DISK"
   "$VBM" startvm "$VM" --type "${VMTYPE:-gui}" || stop "the machine was created but does not start. Allow Oracle in System Preferences > Security, restart the Mac and run the same line again."
 fi
 if [ "$(uname)" = Darwin ]; then
   echo; echo "Qilvano opens in a VirtualBox window."
-  echo "It joins the public test network by itself, through Tor. The first link can take a few minutes."
+  echo "It joins the network by itself, through Tor. The first link can take a few minutes."
 fi

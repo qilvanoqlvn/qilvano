@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qilvano</title>
-<meta name="description" content="Qilvano (QLVN) is an experimental, independent cryptocurrency derived from Bitcoin Core. Test network only: the coins have no value.">
+<meta name="description" content="Qilvano (QLVN) is an experimental, independent cryptocurrency derived from Bitcoin Core. Open source.">
 <meta name="theme-color" content="#0b1543">
 <link rel="icon" href="{{logo.svg}}" type="image/svg+xml">
 <style>
@@ -29,6 +29,7 @@ h2+.lead{margin-top:16px}
 .note{color:var(--soft);font-size:14px}
 
 .notice{background:var(--cobalt);color:#fff;font-size:14px;text-align:center;padding:9px 20px}
+.notice a{color:#fff}
 header{position:sticky;top:0;z-index:5;background:#0b1543f7;border-bottom:1px solid var(--line)}
 header .in{display:flex;align-items:center;gap:32px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 21px var(--display);letter-spacing:-.01em;margin-right:auto}
@@ -114,7 +115,7 @@ footer p+p{margin-top:8px}
 </style>
 </head>
 <body>
-<p class="notice">Experimental software. Test network only: the coins have no value.</p>
+<p class="notice">Open source: <a href="https://github.com/qilvanoqlvn/qilvano">read the code</a> and check it yourself.</p>
 <header><div class="in">
  <a class="brand" href="#top"><img src="{{logo.svg}}" alt="" width="28" height="28">Qilvano</a>
  <nav aria-label="Main"><a href="#design">Design</a><a href="#wallet">Wallet</a><a href="#status">Status</a><a href="#questions">Questions</a></nav>
@@ -125,7 +126,7 @@ footer p+p{margin-top:8px}
 <section class="hero"><div class="in">
  <div><h1>Peer-to-peer money, built on Bitcoin’s code</h1>
  <p class="lead">Qilvano (QLVN) is an independent cryptocurrency with its own blockchain, a new block about every minute, and no company or administrator in control.</p>
- <div class="acts"><a class="btn" href="Qilvano-whitepaper.pdf">Read the white paper</a><a class="btn line" href="https://github.com/qilvanoqlvn/qilvano">Source code</a></div>
+ <div class="acts"><a class="btn" href="https://github.com/qilvanoqlvn/qilvano/releases">Download the wallet</a><a class="btn line" href="https://github.com/qilvanoqlvn/qilvano">Source code</a></div>
  </div>
  <img src="{{coins.webp}}" width="1350" height="1188" alt="Three metal coins engraved with the Qilvano mark, drawn in 3D.">
 </div></section>
@@ -139,7 +140,7 @@ footer p+p{margin-top:8px}
 
 <section id="design" class="rule"><div class="in">
  <h2>What Qilvano changes, and what it keeps</h2>
- <p class="lead">It starts from Bitcoin Core v32.1 and changes as little as possible. Transactions, scripts and signatures work as they do in Bitcoin.</p>
+ <p class="lead">It starts from Bitcoin Core v32.2 and changes as little as possible. Transactions, scripts and signatures work as they do in Bitcoin.</p>
  <div class="three">
   <div><h3>A block every minute</h3><p>First confirmations arrive sooner. Each block protects a payment no more than a Bitcoin block does, so large payments still need to wait for several.</p></div>
   <div><h3>Difficulty adjusted at every block</h3><p>A small network can lose most of its miners overnight. Adjusting at every block lets it recover faster than Bitcoin’s two-week schedule would.</p></div>
@@ -162,23 +163,22 @@ footer p+p{margin-top:8px}
  <h2>A complete desktop wallet</h2>
  <p class="lead">Your keys are created on your computer and stay there. There is no account to open and no company holding your coins.</p>
  <figure class="win"><figcaption>Qilvano Wallet</figcaption><img src="{{overview.webp}}" width="2200" height="1280" alt="The Qilvano Wallet window: balances on the left, recent payments on the right, with sample data." loading="lazy"></figure>
- <p class="note" style="margin-top:28px">Picture of the real program with sample data from a private test chain. It runs on Linux, on Windows 11 through Microsoft's WSL, and on older Intel Macs in a virtual machine. The <a href="https://github.com/qilvanoqlvn/qilvano/releases">Windows and Mac versions can be downloaded</a>. On Linux the program has to be built from the source code.</p>
+ <p class="note" style="margin-top:28px">Picture of the real program with sample data from a private chain. It runs on Linux, on Windows 11 through Microsoft's WSL, and on older Intel Macs in a virtual machine. The <a href="https://github.com/qilvanoqlvn/qilvano/releases">Windows and Mac versions can be downloaded</a>. On Linux the program has to be built from the source code.</p>
 </div></section>
 
 <section id="status"><div class="in">
  <h2>Project status</h2>
- <p class="lead">As of 26 December 2026. The software works on test networks. It has not had an independent audit, and the main network does not exist.</p>
+ <p class="lead">As of 27 December 2026. The network is open and started from zero. Anyone can check the code.</p>
  <div class="lists">
-  <div><h3>Done and tested</h3><ul>
+  <div><h3>Done and checked</h3><ul>
    <li>Node, wallet, miner and local explorer</li>
    <li>Payment between two computers<span>On one home network, later linked through Tor</span></li>
-   <li>153 of 153 unit test suites pass<span>Bitcoin Core’s own suites, adapted to Qilvano</span></li>
-   <li>284 of 305 functional tests pass<span>The other 21 were skipped because tools were not available</span></li>
+   <li>154 of 154 suites of internal checks pass<span>Bitcoin Core’s own suites, adapted to Qilvano</span></li>
+   <li>283 of 305 checks on running nodes pass<span>The other 22 were skipped because tools were not available</span></li>
   </ul></div>
   <div><h3>Still to do</h3><ul>
-   <li>More computers on the test network<span>A single entry point is open now, and it is not always on</span></li>
+   <li>More computers in the network<span>A single entry point is open now, and it is not always on</span></li>
    <li>Independent review of the code</li>
-   <li>Main network<span>No date is set</span></li>
   </ul></div>
  </div>
 </div></section>
@@ -186,12 +186,12 @@ footer p+p{margin-top:8px}
 <section id="questions" class="rule"><div class="in split">
  <h2>Questions</h2>
  <div class="faq">
-  <details open><summary>Can I buy QLVN?</summary><p>No. There is no sale, no price and no value. Anyone offering to sell you QLVN is running a scam.</p></details>
+  <details open><summary>Can I buy QLVN?</summary><p>No. There is no sale and no price, and no exchange lists it. Coins come from mining. Anyone promising you a profit is running a scam.</p></details>
   <details><summary>Is it an investment?</summary><p>No. This is an experimental project. The coins may never be worth anything, and nothing is promised.</p></details>
-  <details><summary>Is it secure?</summary><p>Not enough to hold value. The changes have not been audited, and a small proof-of-work network can be overpowered by anyone with more computing power than its miners.</p></details>
+  <details><summary>Is it secure?</summary><p>It is experimental: do not put in it what you cannot afford to lose. No independent expert has audited the changes, and a small proof-of-work network can be overpowered by anyone with more computing power than its miners.</p></details>
   <details><summary>Does it resist quantum computers?</summary><p>No. Qilvano uses the same signatures as Bitcoin and has the same weakness.</p></details>
   <details><summary>Who is behind it?</summary><p>The developers have chosen to stay anonymous. The project should be judged on its code, which is <a href="https://github.com/qilvanoqlvn/qilvano">open for anyone to check</a>.</p></details>
-  <details><summary>How can I take part?</summary><p>Read the <a href="https://github.com/qilvanoqlvn/qilvano">source code</a>, look for mistakes and report them there. You can also <a href="https://github.com/qilvanoqlvn/qilvano/blob/main/docs/START.md#join-the-public-test-network">join the public test network</a>. Its coins have no value.</p></details>
+  <details><summary>How can I take part?</summary><p>Read the <a href="https://github.com/qilvanoqlvn/qilvano">source code</a>, look for mistakes and report them there. You can also <a href="https://github.com/qilvanoqlvn/qilvano/blob/main/docs/START.md#join-the-network">join the network</a> and mine.</p></details>
  </div>
 </div></section>
 </main>

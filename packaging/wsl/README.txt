@@ -1,8 +1,11 @@
-QILVANO FOR WINDOWS - TEST VERSION
+QILVANO FOR WINDOWS
 
-The coins have no value and the software has not had an independent audit.
+Experimental, without an independent audit. Do not risk what you cannot lose.
 
 You need: Windows 11, 4 GB of free memory, 5 GB of free space.
+
+If you have an older Qilvano made for tests, remove it first:
+   wsl --unregister Qilvano
 
 1. Only once: right-click the Start button, open "Terminal (Admin)", paste
       wsl --install --no-distribution
@@ -11,7 +14,7 @@ You need: Windows 11, 4 GB of free memory, 5 GB of free space.
 3. Open "Qilvano" in the Start menu. A text window opens first, then the
    wallet. Keep the text window open while you use the wallet.
 
-Qilvano joins the public test network by itself, through Tor. The first link
+Qilvano joins the network by itself, through Tor. The first link
 can take a few minutes.
 
 Protect the wallet: Settings > Encrypt Wallet, then File > Backup Wallet.

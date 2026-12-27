@@ -2,7 +2,7 @@
 
 ## Node RPC
 
-JSON-RPC on `127.0.0.1` only: testnet 27332, regtest 37332. Authentication uses the `.cookie` file of the data directory. Never expose this port to the Internet: it can spend wallet funds. The methods are those of Bitcoin Core v32.1; run `qilvano-cli help`.
+JSON-RPC on `127.0.0.1` only: main network 17332, testnet 27332, regtest 37332. Authentication uses the `.cookie` file of the data directory. Never expose this port to the Internet: it can spend wallet funds. The methods are those of Bitcoin Core v32.2; run `qilvano-cli help`.
 
 | Need | Method |
 |---|---|

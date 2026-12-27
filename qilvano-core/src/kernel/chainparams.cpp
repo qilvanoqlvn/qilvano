@@ -134,12 +134,13 @@ public:
         m_assumed_blockchain_size = 1;
         m_assumed_chain_state_size = 1;
 
-        // Generated and verified by tools/genesis.py (DRAFT - not approved, node refuses to start).
-        genesis = CreateGenesisBlock("Qilvano 25/Dec/2026 DRAFT main genesis - no premine, not launched",
-                CScript() << OP_RETURN, 1798156800, 673098, 0x1e0fffff, 1, consensus.nInitialSubsidy);
+        // Generated and verified by tools/genesis.py (main network). The message holds the hash of Bitcoin block
+        // 981864, without its leading zeros: nobody could mine on this chain before that block existed.
+        genesis = CreateGenesisBlock("Qilvano 27/Dec/2026 Bitcoin block 981864 465c84a88ce452664f46caabe004acce2f8454630ab2",
+                CScript() << OP_RETURN, 1798392495, 132475, 0x1e0fffff, 1, consensus.nInitialSubsidy);
         consensus.hashGenesisBlock = genesis.GetHash();
-        assert(consensus.hashGenesisBlock == uint256{"00000d52d5e39bd2cad960d0907e5f2ef5a936b5cc3e5b67562b4d92fa79e03a"});
-        assert(genesis.hashMerkleRoot == uint256{"81ee32d68dc12c0a0cab79825f2a5025b798846dd86f1cd8d66a13d4a0152255"});
+        assert(consensus.hashGenesisBlock == uint256{"000001b097dc5ca58406f43b192c92c0925dfdcdfa2dbbe62dd18c0eb347bd1a"});
+        assert(genesis.hashMerkleRoot == uint256{"f00d95a9141a710333b535a4c8c4b2ffad114b5996ab2d0b973fef0c1455d815"});
 
 
         base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1, 58);

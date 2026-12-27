@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
+## 32.2.0, December 2026
 
 - Restarted from an unmodified Bitcoin Core v32.1 import.
 - Qilvano network identity, emission, per-block difficulty and genesis blocks.
-- Mainnet, testnet4 and signet refuse to start.
+- Testnet4 and signet refuse to start.
 - Miner, explorer, tools, tests and documentation.
 - First successful build and integration tests under WSL2; launcher script `scripts/qilvano.sh`.
 - `qilvanod -version` and `-help` work without choosing a network.
@@ -26,7 +26,12 @@
 - Windows and Mac packages are built with UTC file dates.
 - The About window no longer sends users to Bitcoin Core's website and source code for this program, and error messages no longer ask them to report problems on Bitcoin Core's page.
 - Website, `SECURITY.md` and `docs/START.md` prepared for the public source code.
-- Block times are accepted up to 30 minutes ahead instead of 2 hours. The Mac and Windows downloads (`test-1`, `test-2`) were built before this change and still accept 2 hours; they follow the same chain.
+- **The main network is open.** Its first block holds the hash of a Bitcoin block of the same day. Scripts, miner, explorer and packages use it by default. Coins from the earlier networks for tests do not exist on it.
+- The fixes of Bitcoin Core v32.2 are included.
+- Block download timeouts are 10 minutes as in Bitcoin, instead of one block time.
+- `scripts/qilvano.sh` finds the programs of the Windows and Mac versions by itself.
+- The miner waits while the node is receiving the chain.
+- Block times are accepted up to 30 minutes ahead instead of 2 hours.
 - `scripts/qilvano.sh` no longer hides the error of a wallet that does not open, and makes a new one only when there is none.
 - Mining algorithm decided: SHA-256d, as in Bitcoin.
 - Windows version as a WSL system (`Qilvano-Windows.wsl`), which joins the test network by itself.

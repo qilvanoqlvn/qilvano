@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # scripts/qilvano.sh makes a wallet only when there is none, and shows the error of one that does not open.
-# One private regtest node, no Internet. Usage: tests/wallet_open.sh [folder of the programs]
+# The real network is the default. Private nodes, no Internet, thrown away at the end. Usage: tests/wallet_open.sh [folder of the programs]
 set -euo pipefail
 R="$(cd "$(dirname "$0")/.." && pwd)"; export QILVANO_BIN="${1:-$HOME/qilvano/build/bin}" NETWORK=regtest
 W="$(mktemp -d)"; P=
@@ -20,3 +20,9 @@ fails "a damaged wallet"; [ "$S" = "$(sha256sum < "$F")" ]; echo "PASS: its file
 head -c 4096 /dev/zero > "$F"; S="$(sha256sum < "$F")"
 fails "an unreadable wallet"; [ "$S" = "$(sha256sum < "$F")" ]; echo "PASS: its file is untouched"
 cp "$W/copy" "$F"; q address >/dev/null; q cli getaddressinfo "$A" | grep -q '"ismine": true'; echo "PASS: the copy opens"
+kill "$P"; wait "$P" || true; unset NETWORK
+q node -listen=0 -printtoconsole=0 & P=$!
+for _ in $(seq 60); do q cli getblockcount >/dev/null 2>&1 && break; sleep 1; done
+[ "$(q cli getblockhash 0)" = "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["main"]["hash"])' "$R/tools/networks.json")" ]
+A="$(q address)"; [ "${A:0:5}" = qlvn1 ]; [ -f "$W/.qilvano/wallets/main/wallet.dat" ]; echo "PASS: the real network is the default, with its own wallet"
+q mine --blocks 1 | grep -q "Block 1 found"; q balance | grep -q '"immature": 5.00000000'; echo "PASS: the miner works on its rules"

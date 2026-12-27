@@ -1,11 +1,11 @@
 <p align="center"><img src="website/src/logo.svg" alt="" width="88" height="88"></p>
 <h1 align="center">Qilvano (QLVN)</h1>
-<p align="center">An independent, experimental cryptocurrency derived from Bitcoin Core v32.1.</p>
+<p align="center">An independent, experimental cryptocurrency derived from Bitcoin Core v32.2.</p>
 <p align="center">
 <a href="docs/START.md">How to start</a> · <a href="docs/WHITEPAPER.md">White paper</a> · <a href="docs/BUILD.md">Build</a> · <a href="PROJECT_STATUS.md">Status</a> · <a href="docs/TEST_REPORT.md">Test results</a>
 </p>
 
-> **Test version.** The coins have no value and nobody independent has audited the code. A small [public test network](docs/START.md#join-the-public-test-network) is open. Do not use it for anything of value.
+> **Experimental.** Nobody independent has audited the code, and a small network can be attacked. Do not put in it what you cannot afford to lose.
 
 ## What is Qilvano?
 
@@ -20,8 +20,9 @@ Qilvano lets people send coins to each other without a bank or a company in the 
 | Difficulty changes | every block | every 2,016 blocks |
 | Mining | SHA-256d | SHA-256d |
 
-- **No premine and no reserved coins.** All coins come from mining, and the real network will start from zero.
+- **No premine and no reserved coins.** All coins come from mining. The [first block](docs/CONSENSUS.md#first-block) shows that nobody could mine before 27 December 2026.
 - **No admin key.** Nobody can create coins outside the rules, freeze them or take them back.
+- **No promised value.** There is no sale and no price. Anyone offering a profit on QLVN is running a scam.
 - **Not quantum-resistant.** Like Bitcoin, it uses secp256k1 signatures.
 
 ![Qilvano Wallet](website/src/overview.webp)

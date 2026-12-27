@@ -105,7 +105,7 @@ def handler(explorer):
             else:
                 body = (f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
                         f'<title>Qilvano Explorer</title><style>{STYLE}</style><main><h1><a href="/">Qilvano Explorer</a></h1>'
-                        f'<p class="note">Experimental network. These coins have no financial value.</p>'
+                        f'<p class="note">Experimental network. Nothing promises that these coins have any value.</p>'
                         f'<form action="/search"><input name="q" aria-label="Search" placeholder="Block, transaction or address" required> '
                         f'<button>Search</button></form>{render(data)}</main></html>')
                 kind = "text/html"
@@ -129,7 +129,7 @@ def serve(node, port=8088):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--network", choices=["testnet", "regtest"], default="testnet")
+    p.add_argument("--network", choices=["main", "testnet", "regtest"], default="main")
     p.add_argument("--datadir"); p.add_argument("--rpcport", type=int); p.add_argument("--port", type=int, default=8088)
     a = p.parse_args()
     print(f"Qilvano Explorer: http://127.0.0.1:{a.port}")

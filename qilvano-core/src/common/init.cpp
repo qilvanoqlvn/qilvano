@@ -42,11 +42,11 @@ std::optional<ConfigError> InitConfig(ArgsManager& args, SettingsAbortFn setting
         // Check for chain settings (Params() calls are only valid after this clause)
         SelectParams(args.GetChainType());
 
-        // Qilvano: the main network is not launched, and Bitcoin's testnet4/signet are not Qilvano networks.
+        // Bitcoin's testnet4 and signet are not Qilvano networks.
         const ChainType chain{args.GetChainType()};
         const bool info_only{HelpRequested(args) || args.GetBoolArg("-version", false)};
-        if (!info_only && chain != ChainType::TESTNET && chain != ChainType::REGTEST) {
-            return ConfigError{ConfigStatus::FAILED, Untranslated(strprintf("The '%s' network is not available: Qilvano mainnet is not launched. Use -regtest or -testnet.", ChainTypeToString(chain)))};
+        if (!info_only && chain != ChainType::MAIN && chain != ChainType::TESTNET && chain != ChainType::REGTEST) {
+            return ConfigError{ConfigStatus::FAILED, Untranslated(strprintf("The '%s' network is not a Qilvano network.", ChainTypeToString(chain)))};
         }
 
         // Create datadir if it does not exist.
