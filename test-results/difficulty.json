@@ -38,6 +38,12 @@
     "worst_h": 0.13,
     "blocks_to_recover": 0,
     "blocks_in_day_after": 1500
+   },
+   "future_stamps_30pct_limit_30min": {
+    "mean_s": 59.4,
+    "worst_h": 0.14,
+    "blocks_to_recover": 0,
+    "blocks_in_day_after": 1474
    }
   },
   "bitcoin144": {
@@ -76,6 +82,12 @@
     "worst_h": 0.38,
     "blocks_to_recover": 110,
     "blocks_in_day_after": 1088
+   },
+   "future_stamps_30pct_limit_30min": {
+    "mean_s": 63.0,
+    "worst_h": 0.15,
+    "blocks_to_recover": 0,
+    "blocks_in_day_after": 1364
    }
   },
   "asert": {
@@ -114,6 +126,12 @@
     "worst_h": 0.23,
     "blocks_to_recover": 0,
     "blocks_in_day_after": 1476
+   },
+   "future_stamps_30pct_limit_30min": {
+    "mean_s": 60.0,
+    "worst_h": 0.16,
+    "blocks_to_recover": 0,
+    "blocks_in_day_after": 1446
    }
   },
   "damped": {
@@ -152,6 +170,12 @@
     "worst_h": 0.36,
     "blocks_to_recover": 0,
     "blocks_in_day_after": 968
+   },
+   "future_stamps_30pct_limit_30min": {
+    "mean_s": 58.1,
+    "worst_h": 0.17,
+    "blocks_to_recover": 0,
+    "blocks_in_day_after": 1485
    }
   }
  }

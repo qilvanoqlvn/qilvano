@@ -52,7 +52,7 @@ from test_framework.wallet import (
 
 
 DIFFICULTY_ADJUSTMENT_INTERVAL = 144
-MAX_FUTURE_BLOCK_TIME = 2 * 3600
+MAX_FUTURE_BLOCK_TIME = 30 * 60
 MAX_TIMEWARP = 600
 VERSIONBITS_TOP_BITS = 0x20000000
 VERSIONBITS_DEPLOYMENT_TESTDUMMY_BIT = 28
@@ -211,7 +211,7 @@ class MiningTest(BitcoinTestFramework):
             self.nodes[0].setmocktime(t)
             self.generate(self.wallet, 1, sync_fun=self.no_op)
 
-        self.log.info("Create block two hours in the future")
+        self.log.info("Create block 30 minutes in the future")
         self.nodes[0].setmocktime(t + MAX_FUTURE_BLOCK_TIME)
         self.generate(self.wallet, 1, sync_fun=self.no_op)
         assert_equal(node.getblock(node.getbestblockhash())['time'], t + MAX_FUTURE_BLOCK_TIME)
@@ -257,7 +257,7 @@ class MiningTest(BitcoinTestFramework):
         self.log.info("Test that GetMinimumTime accounts for the Murch-Zawy rule (BIP54)")
         node = self.nodes[0]
 
-        self.log.info("Mine the first block of a retarget period two hours in the future")
+        self.log.info("Mine the first block of a retarget period 30 minutes in the future")
         blockchain_info = node.getblockchaininfo()
         n = DIFFICULTY_ADJUSTMENT_INTERVAL - blockchain_info['blocks'] % DIFFICULTY_ADJUSTMENT_INTERVAL - 1
         t = blockchain_info['time']

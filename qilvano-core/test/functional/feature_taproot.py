@@ -118,6 +118,7 @@ import json
 import hashlib
 import os
 import random
+import time
 
 # Whether or not to output generated test vectors, in JSON format.
 GEN_TEST_VECTORS = False
@@ -1432,6 +1433,8 @@ class TaprootTest(BitcoinTestFramework):
         extra_output_script = CScript(bytes([OP_CHECKSIG]*((MAX_BLOCK_SIGOPS_WEIGHT - sigops_weight) // WITNESS_SCALE_FACTOR)))
 
         coinbase_tx = create_coinbase(self.lastblockheight + 1, pubkey=cb_pubkey, extra_output_script=extra_output_script, fees=fees)
+        # Thousands of blocks one second apart: the clock follows them, or they pass Qilvano's 30-minute limit.
+        node.setmocktime(max(int(time.time()), self.lastblocktime + 1))
         block = create_block(self.tip, coinbase_tx, ntime=self.lastblocktime + 1, txlist=txs)
         witness and add_witness_commitment(block)
         block.solve()

@@ -70,7 +70,7 @@ Four rules were simulated with 60-second blocks, five runs each. The table shows
 
 ASERT recovers better when miners leave. After a stop, though, it issues a burst of blocks to catch up. Qilvano was designed for a network that may start slowly or stop for a while, so the damped rule was chosen.
 
-The rule has a known weakness. If 30 % of blocks carry timestamps two hours ahead of real time, the simulation slows to about 88 seconds per block. The limit on future timestamps comes from Bitcoin and must be reviewed before a main network.
+The rule has a known weakness: miners can lie about the time. With Bitcoin's limit of two hours, and 30 % of blocks stamped that far ahead, the simulation slows to about 88 seconds per block. Qilvano therefore accepts block times at most 30 minutes ahead; the same lie then gives about 58 seconds.
 
 ## 6. Issue of coins
 

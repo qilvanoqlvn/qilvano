@@ -38,7 +38,7 @@ def check():
     for label, rule in (("Bitcoin, every 2,016 blocks", "bitcoin2016"), ("Bitcoin's method, every 144 blocks", "bitcoin144"),
                         ("ASERT [6]", "asert"), ("Qilvano", "damped")):
         need(f"| {label} | {n(rule, 'departure_x20')} | {n(rule, 'outage_10_days')} |")
-    need(f"about {round(sim['damped']['future_stamps_30pct']['mean_s'])} seconds per block")
+    need(f"about {round(sim['damped']['future_stamps_30pct']['mean_s'])} seconds per block"); need(f"about {round(sim['damped']['future_stamps_30pct_limit_30min']['mean_s'])} seconds")
 
 
 def chart():

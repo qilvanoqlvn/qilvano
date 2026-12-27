@@ -10,6 +10,7 @@ Base: Bitcoin Core v32.1, commit `f0de87f040621468b956f01f526a43a010310501`. Eve
 | Block time | 60 s | `nPowTargetSpacing` |
 | Difficulty | damped, every block | `GetNextWorkRequiredDamped` |
 | Easiest target | `0x1e0fffff` (about one million hashes) | `powLimit` |
+| Block time ahead of the clock | 30 minutes at most (Bitcoin: 2 hours) | `MAX_FUTURE_BLOCK_TIME` |
 | Soft forks | active from block 1 | `chainparams.cpp` |
 | Genesis output | `OP_RETURN`, unspendable | `tools/genesis.py` |
 
@@ -30,7 +31,7 @@ ASERT recovers faster after a departure, but it repays any delay with a burst of
 
 ## Known limits
 
-- If 30 % of blocks carry timestamps two hours ahead, the damped rule slows to about 88 s per block. The two-hour future limit inherited from Bitcoin is loose for 60-second blocks and must be reviewed before any mainnet.
+- Miners can lie about the time. With Bitcoin's two-hour limit and 30 % of blocks two hours ahead, the damped rule slowed to about 88 s per block in the simulation. Since 2026-12-27 the limit is 30 minutes: the same lie then gives about 58 s. A node whose own clock is more than 30 minutes late refuses good blocks until the clock is right. Programs built before this change still accept two hours.
 - `PermittedDifficultyTransition` cannot bound one step, so low-work header spam protection is weaker than Bitcoin's during initial sync. `nMinimumChainWork` must be set once a network has history.
 - 100 blocks of coinbase maturity is about 100 minutes here, versus about 16 hours on Bitcoin.
 - Block download timeouts scale with block time: the base is 60 s here, versus 10 minutes on Bitcoin. Slow connections may be dropped while fetching large blocks. Review before a public testnet.

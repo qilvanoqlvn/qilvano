@@ -26,6 +26,8 @@
 - Windows and Mac packages are built with UTC file dates.
 - The About window no longer sends users to Bitcoin Core's website and source code for this program, and error messages no longer ask them to report problems on Bitcoin Core's page.
 - Website, `SECURITY.md` and `docs/START.md` prepared for the public source code.
+- Block times are accepted up to 30 minutes ahead instead of 2 hours. The Mac and Windows downloads (`test-1`, `test-2`) were built before this change and still accept 2 hours; they follow the same chain.
+- `scripts/qilvano.sh` no longer hides the error of a wallet that does not open, and makes a new one only when there is none.
 - Mining algorithm decided: SHA-256d, as in Bitcoin.
 - Windows version as a WSL system (`Qilvano-Windows.wsl`), which joins the test network by itself.
 - First download: the ready-made machine for Intel Macs (`Qilvano-Mac.zip`).

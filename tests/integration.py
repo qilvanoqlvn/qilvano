@@ -139,6 +139,13 @@ class Regtest(unittest.TestCase):
         block[36:68] = self.coinbase_txid(bytes(block[81:]))
         self.assertEqual(a.rpc.submitblock(self.solve(block)), "bad-cb-amount")
 
+    def test_04b_block_time_too_far_ahead_rejected(self):
+        a = self.nodes[0]
+        for ahead, answer in ((31 * 60, "time-too-new"), (29 * 60, None)):
+            block = bytearray.fromhex(a.rpc.generateblock(self.miner, [], False)["hex"])
+            struct.pack_into("<I", block, 68, int(time.time()) + ahead)
+            self.assertEqual(a.rpc.submitblock(self.solve(block)), answer, ahead)
+
     @staticmethod
     def coinbase_txid(tx):
         """Hash a one-transaction block's coinbase without its marker, flag and witness."""

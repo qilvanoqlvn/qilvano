@@ -60,7 +60,9 @@ TIME_GENESIS_BLOCK = 1798156800
 # scripts/functional-tests.sh pays 50, because hundreds of upstream amounts assume it.
 INITIAL_SUBSIDY = int(os.getenv("QILVANO_REGTEST_REWARD", "5"))
 
-MAX_FUTURE_BLOCK_TIME = 2 * 60 * 60
+MAX_FUTURE_BLOCK_TIME = 30 * 60
+# How far before a key's birth the wallet still scans (chain.h). Same as the limit above in Bitcoin, not here.
+TIMESTAMP_WINDOW = 2 * 60 * 60
 
 # Coinbase transaction outputs can only be spent after this number of new blocks (network rule)
 COINBASE_MATURITY = 100

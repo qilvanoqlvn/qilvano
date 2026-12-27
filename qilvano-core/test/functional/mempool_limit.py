@@ -206,7 +206,7 @@ class MempoolLimitTest(BitcoinTestFramework):
         self.log.info('Check that mempoolminfee is minrelaytxfee')
         assert_equal(node.getmempoolinfo()['minrelaytxfee'], node.getmempoolinfo()["mempoolminfee"])
 
-        node.setmocktime(int(time.time())-3600)
+        node.setmocktime(int(time.time())-1500)
         fill_mempool(self, node)
         node.setmocktime(0) # bump time forward so the rate limit buckets refresh and don't block broadcast
 

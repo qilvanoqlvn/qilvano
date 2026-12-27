@@ -31,7 +31,11 @@ OPTS=(-txindex=1 -fallbackfee=0.0001 -dbcache=100 -natpmp=0)
 if [ -n "$ENTRY" ]; then OPTS=(-disablewallet=1 -dbcache=50 -maxmempool=50 -maxconnections=60 -natpmp=0 -dnsseed=0); fi
 cli() { "$B/qilvano-cli" ${E[@]+"${E[@]}"} "-$N" "$@"; }
 wallet() {
-  cli listwallets | grep -q "\"$W\"" || cli loadwallet "$W" >/dev/null 2>&1 || cli createwallet "$W" >/dev/null
+  local open known
+  open="$(cli listwallets)"; if grep -qF "\"$W\"" <<< "$open"; then return 0; fi
+  # A wallet is made only when there is none. One that exists but does not open shows its error.
+  known="$(cli listwalletdir)"
+  if grep -qF "\"name\": \"$W\"" <<< "$known"; then cli loadwallet "$W" >/dev/null; else cli createwallet "$W" >/dev/null; fi
 }
 # Tor mode: this folder holds "on", the saved links and a private Tor. Tor ends with the node or wallet that started it.
 T="$D/tor"; if [ "$N" = regtest ]; then P=3735 L=37334; else P=2735 L=27334; fi

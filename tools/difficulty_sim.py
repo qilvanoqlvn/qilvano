@@ -12,6 +12,14 @@ LIMIT = 0x0FFFFF << 8 * (0x1E - 3)
 SPACE = 1 << 256
 
 
+def stored(t):
+    """The target as a block header keeps it (nBits): three significant bytes, rounded down."""
+    t = int(t); size = (t.bit_length() + 7) // 8
+    if (t >> 8 * (size - 3)) & 0x800000:  # the top bit is a sign
+        size += 1
+    return t >> 8 * (size - 3) << 8 * (size - 3)
+
+
 class Chain:
     def __init__(self, first):
         self.t, self.x = [0], [first]
@@ -62,17 +70,17 @@ SCENARIOS = {
 }
 
 
-def run(rule, power, seed, blocks=5000, gap=0, lie=0):
+def run(rule, power, seed, blocks=5000, gap=0, lie=0, ahead=7200):
     rnd, start = random.Random(seed), int(SPACE / (BASE * T))
     c, real, clock = Chain(start), [], 0.0
     for i in range(1, blocks + 1):
-        tgt = rule(c)
+        tgt = stored(rule(c))
         dt = rnd.expovariate(BASE * power(i, tgt > start) * tgt / SPACE)
         if gap and i == 3000:
             dt += gap
         real.append(dt); clock += dt
-        # A lying miner (share `lie`) stamps blocks up to two hours in the future.
-        stamp = int(clock) + (7200 if rnd.random() < lie else 0)
+        # A lying miner (share `lie`) stamps blocks `ahead` seconds in the future, the most that nodes accept.
+        stamp = int(clock) + (ahead if rnd.random() < lie else 0)
         c.x.append(tgt); c.t.append(max(stamp, c.mtp(len(c.t) - 1) + 1))
         if sum(real[-50:]) > 50 * 86400 * 30:
             break
@@ -95,7 +103,8 @@ if __name__ == "__main__":
     for name, rule in {"bitcoin2016": bitcoin(2016), "bitcoin144": bitcoin(144), "asert": asert, "damped": damped}.items():
         cases = {k: dict(power=p) for k, p in SCENARIOS.items()}
         cases["outage_10_days"] = dict(power=SCENARIOS["steady"], gap=864000)
-        cases["future_stamps_30pct"] = dict(power=SCENARIOS["steady"], lie=0.3)
+        cases["future_stamps_30pct"] = dict(power=SCENARIOS["steady"], lie=0.3)  # Bitcoin's limit, two hours
+        cases["future_stamps_30pct_limit_30min"] = dict(power=SCENARIOS["steady"], lie=0.3, ahead=1800)
         out[name] = {}
         for case, kw in cases.items():
             runs = [run(rule, seed=s, **kw) for s in range(5)]
