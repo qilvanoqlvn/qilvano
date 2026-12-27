@@ -96,7 +96,7 @@ This schedule still favours early miners: half of all coins are issued in the fi
 
 **Majority attack.** Whoever holds more than half of the computing power can reverse their own recent payments and block those of others. They cannot take other people's coins or create extra ones. SHA-256 computing power can be rented, and a small network can be overpowered at low cost. This problem is not solved.
 
-**Mining hardware.** SHA-256 machines built for the purpose are far faster than home computers, so home mining would not last on a successful network. RandomX, designed for ordinary processors, is the alternative to study before a main network. It has its own costs: slower verification and a larger code base.
+**Mining hardware.** SHA-256 machines built for the purpose are far faster than home computers, so home mining would not last on a successful network. RandomX, designed for ordinary processors, was considered. Qilvano keeps SHA-256d, as in Bitcoin, because it needs no new code; other algorithms verify more slowly or need a larger code base.
 
 **First synchronisation.** Bitcoin nodes know a minimum amount of work and use it to reject false chains early. A new network has no history, so this protection is weaker.
 
@@ -118,7 +118,7 @@ The node, the graphical wallet, a simple miner and a local explorer exist and wo
 - The 14 network tests specific to Qilvano pass. They cover double spends, excess rewards, halving and the choice of the chain with the most work.
 - Two computers on one home network exchanged blocks and a confirmed payment.
 
-Not yet done: use of the test network by other people, a test between homes over the Internet, long runs, the Windows program on a real Windows computer, and an independent audit. The software refuses to start the main network. Failures are recorded with the successes in `TEST_REPORT.md`.
+Not yet done: use of the test network by other people, a test between homes over the Internet, long runs, and an independent audit. The software refuses to start the main network. Failures are recorded with the successes in `TEST_REPORT.md`.
 
 ## 9. Conclusion
 

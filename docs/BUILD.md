@@ -24,6 +24,10 @@ To run `script_assets_tests`, set `DIR_UNIT_TEST_DATA` to a folder that holds `s
 
 `python tools/build_whitepaper.py page.html` checks the figures and makes a printable page. Print it to PDF with a browser, then run `python tools/clean_pdf.py page.pdf docs/Qilvano-whitepaper.pdf` to remove the program names and time of day.
 
+## Windows version (WSL)
+
+`packaging/wsl/build.sh <work-dir> <bin-dir>` makes `Qilvano-Windows.wsl`, a small Ubuntu with the wallet, on Linux with KVM. `<work-dir>` holds the official Ubuntu 24.04 minimal cloud image. Windows opens the file with its own WSL, so no unsigned Windows program is involved.
+
 ## Windows program
 
 `packaging/windows/build.sh <work-dir>` cross-compiles Qilvano Wallet on Ubuntu 24.04 and makes a per-user installer. It needs `g++-mingw-w64-x86-64-posix nsis bison ninja-build pkgconf python3 xz-utils curl patch`. The installer is unsigned: Windows shows a warning, and Smart App Control may block it. Do not disable that protection. The program is tested under Wine only.

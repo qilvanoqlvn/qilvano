@@ -2,21 +2,21 @@
 
 Qilvano is a test version. **The coins have no value, and the software has not had an independent audit.** You can join the public test network, or link only your own computers.
 
-The Mac version is on the [download page](https://github.com/qilvanoqlvn/qilvano/releases). There is no Windows download yet: the installer named below is made with the scripts in `packaging/`, see [Build](BUILD.md).
+The Windows and Mac versions are on the [download page](https://github.com/qilvanoqlvn/qilvano/releases).
 
 ## 1. Open the wallet
 
 | Your computer | What to do |
 |---|---|
-| Windows 11 | Open `Qilvano-Wallet-Setup.exe`, then **Qilvano Wallet (test)** on the desktop. Tested under Wine only, not yet on real Windows. The program is not signed, so Windows may block it. If so, leave the protection on and [build it in Ubuntu](BUILD.md) instead |
+| Windows 11, 5 GB free | 1. Only once: open **Terminal (Admin)** with a right-click on the Start button, paste `wsl --install --no-distribution`, then restart. This installs WSL, a free Microsoft tool. 2. Download `Qilvano-Windows.wsl` (220 MB) from the [download page](https://github.com/qilvanoqlvn/qilvano/releases) and double-click it. 3. Open **Qilvano** in the Start menu and keep the text window open while you use the wallet |
 | Intel Mac, macOS 11 or later, 8 GB of memory, 20 GB free | Download `Qilvano-Mac.zip` (560 MB) from the [download page](https://github.com/qilvanoqlvn/qilvano/releases), double-click it, move the `Qilvano-Mac` folder to the Desktop, open the Mac's Terminal and paste `bash ~/Desktop/Qilvano-Mac/installer.sh`. Qilvano runs in a VirtualBox window; macOS is not changed |
 | Ubuntu 24.04, or Windows with Ubuntu (WSL2) | [Build it](BUILD.md), then run `bash scripts/qilvano.sh wallet` |
 
-On Windows, click **Create a new wallet** the first time. The Mac machine makes its own wallet. With `scripts/qilvano.sh`, the commands `address`, `balance` and `mine` make one if needed.
+The Windows and Mac versions make their own wallet the first time. With `scripts/qilvano.sh`, the commands `address`, `balance` and `mine` make one if needed.
 
 ## Join the public test network
 
-Links go through Tor, so other people do not see your Internet address. The Mac machine joins by itself the first time it opens. On Ubuntu 24.04, or Windows with Ubuntu (WSL2):
+Links go through Tor, so other people do not see your Internet address. The Windows and Mac versions join by themselves the first time they open. On Ubuntu 24.04, or Windows with Ubuntu (WSL2):
 
 1. Get the code with `git clone https://github.com/qilvanoqlvn/qilvano`, open the folder and [build it](BUILD.md).
 2. Install Tor: `sudo apt install tor`
@@ -25,7 +25,7 @@ Links go through Tor, so other people do not see your Internet address. The Mac 
 
 The entry point is `pciryqt4mpuhzqpzbjahjv4yzahcpdzg4qmkedi6nxfoskek76k5exqd.onion`. `join` keeps it for the next starts.
 
-On Windows, put `wsl -d Ubuntu-24.04 -u qilvano --` in front of the `bash` commands, and install Tor with `wsl -d Ubuntu-24.04 -u root -- apt install tor`.
+With Ubuntu in WSL2, put `wsl -d Ubuntu-24.04 -u qilvano --` in front of the `bash` commands, and install Tor with `wsl -d Ubuntu-24.04 -u root -- apt install tor`.
 
 **The entry point is one ordinary computer, and it is not always on.** If nothing links, try again later. Once linked, your wallet also learns the addresses of the other nodes. The network is very small: anyone with a strong machine can disturb it, and it may start again from zero. To help, leave your node running or [run a second entry point](NODE_SETUP.md#running-an-entry-point-for-other-people).
 
@@ -41,9 +41,10 @@ A wallet alone shows no payments from others. Link it to at least one computer t
 
 - **Ubuntu:** `bash scripts/qilvano.sh connect ADDRESS`, then `bash scripts/qilvano.sh peers` to check.
 - **Mac machine:** it is in Tor mode. Click **Terminal** and type `/opt/qilvano/scripts/qilvano.sh tor` to see its `.onion` address, then link to it from another computer in Tor mode.
-- **Windows program:** open **Window > Console** and type `addnode "ADDRESS:27333" "add"`. Type nothing there that a stranger sends you: the console can empty a wallet.
+- **Windows version:** it is in Tor mode. In PowerShell, `wsl -d Qilvano /opt/qilvano/scripts/qilvano.sh tor` shows its `.onion` address, and `connect ADDRESS` in place of `tor` links it to another one.
+- Never type in **Window > Console** something that a stranger sends you: it can empty a wallet.
 
-An ordinary link shows your IP address to the other computer. [Tor mode](NODE_SETUP.md#hiding-the-internet-address-with-tor) hides it, on Ubuntu and in the Mac machine.
+An ordinary link shows your IP address to the other computer. [Tor mode](NODE_SETUP.md#hiding-the-internet-address-with-tor) hides it, and is already on in the Windows and Mac versions.
 
 ## 4. Receive and send
 
@@ -57,7 +58,7 @@ Link another computer first: a computer that mines alone builds its own separate
 
 - **Mac machine:** click **Mine** at the bottom.
 - **Ubuntu:** `bash scripts/qilvano.sh mine`, with the wallet open.
-- **Windows program:** it has no mining button.
+- **Windows version:** type `m` in the text window, then Enter.
 
 Each block gives 5 test QLVN, which can be spent after 100 more blocks. Mining uses electricity and warms the computer. There is no promise of profit.
 
@@ -68,6 +69,7 @@ Each block gives 5 test QLVN, which can be spent after 100 more blocks. Mining u
 | Linked computers: 0 | Check that both wallets are open. Through Tor, wait two or three minutes |
 | The balance looks too low | Wait until the wallet has received all blocks. Mining rewards stay "Immature" for 100 blocks |
 | "Stop the node window first" | Another Qilvano is running. Close it, then try again |
+| The Windows version does not open beside another Qilvano | Two Qilvano on one Windows computer share the same ports. Close the other one |
 | Mainnet refuses to start | This is intended: the real network does not exist |
 
 More: [using a node](NODE_SETUP.md), [status of the project](../PROJECT_STATUS.md), [what was tested](TEST_REPORT.md).

@@ -43,7 +43,7 @@ Qilvano lets people send coins to each other without a bank or a company in the 
 | `qilvano-core/` | node and wallet, derived from Bitcoin Core |
 | `apps/` | simple miner and local block explorer (Python) |
 | `scripts/` | build, everyday use and tests |
-| `packaging/` | Windows installer and virtual machine for older Intel Macs |
+| `packaging/` | Windows version (WSL), virtual machine for older Intel Macs, unsigned Windows installer |
 | `tools/` | genesis, supply and difficulty calculations |
 | `tests/` | tests with several linked nodes |
 | `website/` | the website |

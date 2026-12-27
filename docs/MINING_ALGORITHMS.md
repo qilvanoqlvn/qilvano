@@ -9,4 +9,4 @@ Qualitative comparison; no benchmark was run for this table.
 | Rentable hashpower for 51 % attacks | Very high | Moderate (botnets too) | High | High |
 | Integration work | None | High: large library, slow verification | Moderate | High |
 
-Qilvano keeps SHA-256d for the experimental phase. It does **not** meet the goal of mining on home computers in the long run: RandomX is the candidate to study before any mainnet. Such a change would need open discussion and new tests.
+**Chosen on 2026-12-27: SHA-256d, as in Bitcoin, also for the main network.** It adds no new code and has been used by Bitcoin since 2009. Two costs are accepted: home computers will not stay competitive if specialised machines join, and a small network can be overpowered with rented machines. This second risk is not solved.
